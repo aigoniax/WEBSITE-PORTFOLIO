@@ -1,0 +1,98 @@
+import { Laptop, Server, Smartphone, Gamepad2, Database, Palette } from 'lucide-react';
+
+const Skills = () => {
+    const skillCategories = [
+        {
+        icon: Laptop,
+        title: 'Frontend Development',
+        color: 'from-pink-400 to-purple-500',
+        skills: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Vue.js', 'Angular']
+        },
+        {
+        icon: Server,
+        title: 'Backend Development',
+        color: 'from-blue-400 to-cyan-500',
+        skills: ['Node.js', 'Python', 'Express', 'Django', 'PostgreSQL', 'MongoDB']
+        },
+        {
+        icon: Smartphone,
+        title: 'Mobile Development',
+        color: 'from-green-400 to-teal-500',
+        skills: ['React Native', 'Flutter', 'Swift', 'Kotlin', 'Firebase', 'iOS/Android']
+        },
+        {
+        icon: Gamepad2,
+        title: 'Game Development',
+        color: 'from-orange-400 to-red-500',
+        skills: ['Unity', 'Unreal Engine', 'C#', 'C++', 'Game Design', '3D Modeling']
+        },
+        {
+        icon: Database,
+        title: 'Database & Backend',
+        color: 'from-indigo-400 to-purple-500',
+        skills: ['SQL', 'NoSQL', 'Redis', 'GraphQL', 'REST APIs', 'Microservices']
+        },
+        {
+        icon: Palette,
+        title: 'Design & Tools',
+        color: 'from-yellow-400 to-orange-500',
+        skills: ['Figma', 'Adobe XD', 'Photoshop', 'UI/UX', 'Prototyping', 'Wireframing']
+        }
+    ];
+
+    const tools = [
+        'Git', 'Docker', 'AWS', 'CI/CD'
+    ];
+
+    return (
+        <div className="min-h-screen py-20 px-4">
+        <div className="max-w-7xl mx-auto">
+            
+            <div className="text-center mb-16">
+            <h1 className="text-4xl md:text-5xl font-bold text-ocean-primary mb-4">
+                Skills & Expertise
+            </h1>
+            <div className="w-24 h-1 bg-gradient-to-r from-ocean-primary to-ocean-accent mx-auto rounded-full mb-6"></div>
+            <p className="text-lg text-ocean-text/70 max-w-2xl mx-auto">
+                A comprehensive toolkit for bringing ideas to life across multiple platforms
+            </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+            {skillCategories.map((category, index) => {
+                const IconComponent = category.icon;
+                return (
+                <div key={index} className="glass rounded-2xl p-8 hover:scale-105 transition-all duration-300">
+                    <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${category.color} flex items-center justify-center mb-6`}>
+                    <IconComponent size={32} className="text-white" />
+                    </div>
+                    <h3 className="text-xl font-bold text-ocean-primary mb-4">{category.title}</h3>
+                    <div className="flex flex-wrap gap-2">
+                    {category.skills.map((skill, skillIndex) => (
+                        <span key={skillIndex} className="px-3 py-1 glass-dark text-ocean-text text-sm rounded-lg">
+                        {skill}
+                        </span>
+                    ))}
+                    </div>
+                </div>
+                );
+            })}
+            </div>
+
+            <div className="glass rounded-2xl p-8">
+            <h3 className="text-2xl font-bold text-ocean-primary text-center mb-8">Development Tools</h3>
+            <div className="flex flex-wrap justify-center gap-4">
+                {tools.map((tool, index) => (
+                <div key={index} className="px-6 py-3 glass-dark rounded-xl text-ocean-text font-medium hover:bg-ocean-primary hover:text-white transition-all duration-300">
+                    {tool}
+                </div>
+                ))}
+            </div>
+            </div>
+
+        </div>
+        </div>
+    );
+};
+
+export default Skills;
