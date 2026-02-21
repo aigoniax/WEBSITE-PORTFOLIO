@@ -6,42 +6,42 @@ const Skills = () => {
         icon: Laptop,
         title: 'Frontend Development',
         color: 'from-pink-400 to-purple-500',
-        skills: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Vue.js', 'Angular']
+        skills: ['React', 'Tailwind CSS', 'HTML', 'CSS', 'JavaScript']
         },
         {
         icon: Server,
         title: 'Backend Development',
         color: 'from-blue-400 to-cyan-500',
-        skills: ['Node.js', 'Python', 'Express', 'Django', 'PostgreSQL', 'MongoDB']
+        skills: ['Java', 'Python', 'Django']
         },
         {
         icon: Smartphone,
         title: 'Mobile Development',
         color: 'from-green-400 to-teal-500',
-        skills: ['React Native', 'Flutter', 'Swift', 'Kotlin', 'Firebase', 'iOS/Android']
+        skills: ['Kotlin', 'iOS/Android']
         },
         {
         icon: Gamepad2,
         title: 'Game Development',
         color: 'from-orange-400 to-red-500',
-        skills: ['Unity', 'Unreal Engine', 'C#', 'C++', 'Game Design', '3D Modeling']
+        skills: ['Game Design', 'Story Writing', 'Bug Testing', 'Feature Implementation']
         },
         {
         icon: Database,
-        title: 'Database & Backend',
+        title: 'Database',
         color: 'from-indigo-400 to-purple-500',
-        skills: ['SQL', 'NoSQL', 'Redis', 'GraphQL', 'REST APIs', 'Microservices']
+        skills: ['MySQL', 'PostgreSQL', 'SQL']
         },
         {
         icon: Palette,
         title: 'Design & Tools',
         color: 'from-yellow-400 to-orange-500',
-        skills: ['Figma', 'Adobe XD', 'Photoshop', 'UI/UX', 'Prototyping', 'Wireframing']
+        skills: ['Figma', 'Canva', 'UI/UX', 'Prototyping', 'Wireframing', 'Graphic Design', 'Thumbnails']
         }
     ];
 
     const tools = [
-        'Git', 'Docker', 'AWS', 'CI/CD'
+        'Git', 'GitHub', 'VS Code'
     ];
 
     return (
@@ -54,7 +54,7 @@ const Skills = () => {
             </h1>
             <div className="w-24 h-1 bg-gradient-to-r from-ocean-primary to-ocean-accent mx-auto rounded-full mb-6"></div>
             <p className="text-lg text-ocean-text/70 max-w-2xl mx-auto">
-                A comprehensive toolkit for bringing ideas to life across multiple platforms
+                Technical skills and tools I've learned and applied through academic projects
             </p>
             </div>
 
@@ -85,6 +85,26 @@ const Skills = () => {
                 {tools.map((tool, index) => (
                 <div key={index} className="px-6 py-3 glass-dark rounded-xl text-ocean-text font-medium hover:bg-ocean-primary hover:text-white transition-all duration-300">
                     {tool}
+                </div>
+                ))}
+            </div>
+            </div>
+
+            {/* Soft Skills Section */}
+            <div className="glass rounded-2xl p-8 mt-8">
+            <h3 className="text-2xl font-bold text-ocean-primary text-center mb-8">Soft Skills</h3>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                {[
+                { label: 'Leadership', desc: 'Led multiple academic project teams' },
+                { label: 'Attention to Detail', desc: 'Ensures correctness and quality in every task' },
+                { label: 'Communication', desc: 'Clearly conveys ideas and updates to teammates' },
+                { label: 'Quality-Driven', desc: 'Consistently checks progress and output accuracy' },
+                { label: 'Teamwork', desc: 'Collaborative and reliable in group settings' },
+                { label: 'Adaptability', desc: 'Embraces new tasks and responsibilities with a flexible and open mindset' },
+                ].map((soft, index) => (
+                <div key={index} className="glass-dark rounded-xl p-5 hover:scale-105 transition-all duration-300">
+                    <h4 className="text-ocean-primary font-bold text-base mb-1">{soft.label}</h4>
+                    <p className="text-ocean-text/70 text-sm">{soft.desc}</p>
                 </div>
                 ))}
             </div>
