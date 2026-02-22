@@ -8,11 +8,11 @@ export default {
     extend: {
       colors: {
         ocean: {
-          background: '#F4F8FB',
-          primary: '#5F8FB4',
-          secondary: '#A9C3D9',
-          text: '#1F2A37',
-          accent: '#7FB7BE',
+          background: '#0F1123',
+          primary: '#A78BFA',
+          secondary: '#67E8F9',
+          text: '#E2E8F0',
+          accent: '#F472B6',
         }
       },
       fontFamily: {

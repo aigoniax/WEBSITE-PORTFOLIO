@@ -20,7 +20,7 @@ const Footer = () => {
                 </a>
             </div>
             <div className="flex items-center space-x-2 text-ocean-text/70 text-xs">
-                <span>© {currentYear} Your Name. Made with</span>
+                <span>© {currentYear} Ashley Igonia. Made with</span>
                 <Heart size={14} className="text-red-400 fill-red-400" />
                 <span>and React</span>
             </div>
