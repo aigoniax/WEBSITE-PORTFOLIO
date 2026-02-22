@@ -62,7 +62,11 @@ const Skills = () => {
             {skillCategories.map((category, index) => {
                 const IconComponent = category.icon;
                 return (
-                <div key={index} className="glass rounded-2xl p-8 hover:scale-105 transition-all duration-300">
+                <div key={index} className="glass rounded-2xl p-8 relative" style={{
+                    border: '1px solid transparent',
+                    backgroundClip: 'padding-box',
+                    boxShadow: '0 0 0 1px rgba(167, 139, 250, 0.3), 0 0 20px rgba(167, 139, 250, 0.08)'
+                }}>
                     <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${category.color} flex items-center justify-center mb-6`}>
                     <IconComponent size={32} className="text-white" />
                     </div>
@@ -102,7 +106,9 @@ const Skills = () => {
                 { label: 'Teamwork', desc: 'Collaborative and reliable in group settings' },
                 { label: 'Adaptability', desc: 'Embraces new tasks and responsibilities with a flexible and open mindset' },
                 ].map((soft, index) => (
-                <div key={index} className="glass-dark rounded-xl p-5 hover:scale-105 transition-all duration-300">
+                <div key={index} className="glass-dark rounded-xl p-5" style={{
+                    boxShadow: '0 0 0 1px rgba(167, 139, 250, 0.3), 0 0 20px rgba(167, 139, 250, 0.08)'
+                }}>
                     <h4 className="text-ocean-primary font-bold text-base mb-1">{soft.label}</h4>
                     <p className="text-ocean-text/70 text-sm">{soft.desc}</p>
                 </div>
