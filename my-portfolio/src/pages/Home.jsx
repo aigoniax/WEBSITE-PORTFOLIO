@@ -21,16 +21,16 @@ const Home = () => {
                     Hi, I'm
                 </h2>
                 <h1 className="text-5xl md:text-7xl font-bold text-ocean-primary">
-                    Your Name
+                    Ashley Igonia
                 </h1>
                 <p className="text-3xl md:text-4xl text-ocean-secondary font-semibold">
-                    Full Stack Developer & Creative Designer
+                    IT Student & Creative Enthusiast
                 </p>
                 </div>
 
                 <p className="text-lg md:text-xl text-ocean-text/70 max-w-2xl mx-auto leading-relaxed">
-                I craft beautiful digital experiences through code and design. Specializing in web development, 
-                mobile applications, and game development. Let's build something amazing together.
+                I craft beautiful digital experiences through code and design. I love learning, taking on new challenges, 
+                and growing through every project I work on — always open to exploring opportunities across any field.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6">

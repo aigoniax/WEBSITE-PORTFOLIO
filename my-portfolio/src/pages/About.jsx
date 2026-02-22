@@ -23,19 +23,19 @@ const About = () => {
 
             <div className="grid md:grid-cols-2 gap-6 mb-6">
                 
-                <div className="glass rounded-3xl p-8 space-y-4">
-                <div className="w-36 h-36 mx-auto glass-dark rounded-full flex items-center justify-center text-6xl font-bold text-ocean-primary">
+                <div className="glass rounded-3xl p-8 flex flex-col items-center justify-center min-h-64 space-y-6">
+                <div className="w-48 h-48 mx-auto glass-dark rounded-full flex items-center justify-center text-7xl font-bold text-ocean-primary">
                     YN
                 </div>
                 <div className="text-center">
-                    <h2 className="text-2xl font-bold text-ocean-text mb-2">Your Name</h2>
-                    <p className="text-ocean-secondary font-semibold text-base">Full Stack Developer</p>
+                    <h2 className="text-3xl font-bold text-ocean-text mb-2">Your Name</h2>
+                    <p className="text-ocean-secondary font-semibold text-lg">IT Student & Creative Enthusiast</p>
                 </div>
                 </div>
 
                 <div className="glass rounded-3xl p-8 space-y-3">
                 <h3 className="text-2xl font-bold text-ocean-primary mb-3">My Journey</h3>
-                <p className="text-ocean-text/80 leading-relaxed text-base">
+                <p className="text-ocean-text/80 leading-relaxed text-base text-justify">
                     I am a third-year BSIT student with hands-on experience in both technology and creative projects. 
                     Throughout my academic journey, I have developed mobile applications, contributed to game development, 
                     and worked as a full-stack and lead developer on web applications.
@@ -44,7 +44,7 @@ const About = () => {
                     creating branding logos, mood boards, and posters that bring ideas to life. These experiences strengthened 
                     my creativity and attention to detail while complementing my technical skills.
                 </p>
-                <p className="text-ocean-text/80 leading-relaxed text-base">
+                <p className="text-ocean-text/80 leading-relaxed text-base text-justify">
                     I am highly adaptable and eager to take on diverse responsibilities, whether in development, administrative 
                     support, research, content creation, or other tasks. I work diligently with strong attention to detail, ensuring 
                     every project I handle is thoughtfully executed. My goal is to continuously learn, grow, and deliver meaningful 
