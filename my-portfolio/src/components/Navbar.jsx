@@ -22,12 +22,9 @@ const Navbar = () => {
             <div className="flex justify-between items-center h-16">
             {/* Logo */}
             <Link to="/" className="flex items-center space-x-2">
-                <div className="text-2xl font-bold text-ocean-primary">
-                &lt;/&gt;
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-ocean-primary to-ocean-accent flex items-center justify-center text-white font-bold text-lg shadow-lg">
+                AI
                 </div>
-                <span className="text-ocean-text font-semibold hidden sm:block">
-                Your Name
-                </span>
             </Link>
 
             {/* Desktop Navigation */}
@@ -36,13 +33,16 @@ const Navbar = () => {
                 <Link
                     key={link.path}
                     to={link.path}
-                    className={`px-4 py-2 rounded-lg transition-all duration-300 ${
-                    isActive(link.path)
-                        ? 'bg-ocean-primary text-white shadow-lg'
-                        : 'text-ocean-text hover:bg-ocean-secondary/30'
-                    }`}
+                    className={`px-4 py-2 transition-all duration-300 relative group ${
+                        isActive(link.path)
+                            ? 'text-ocean-primary font-semibold'
+                            : 'text-ocean-text hover:text-ocean-primary'
+                        }`}
                 >
                     {link.name}
+                    <span className={`absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-ocean-primary to-ocean-accent rounded-full transition-all duration-300 ${
+                        isActive(link.path) ? 'w-full' : 'w-0 group-hover:w-full'
+                    }`}></span>
                 </Link>
                 ))}
             </div>
