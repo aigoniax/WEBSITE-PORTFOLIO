@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Instagram } from 'lucide-react';
 import Footer from '../components/Footer';
+import emailjs from '@emailjs/browser';
 
 const Contact = () => {
     const [formData, setFormData] = useState({
@@ -22,34 +23,55 @@ const Contact = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
         setStatus('sending');
-        
-        setTimeout(() => {
-        setStatus('success');
-        setFormData({ name: '', email: '', subject: '', message: '' });
-        
-        setTimeout(() => {
-            setStatus('');
-        }, 3000);
-        }, 1500);
+
+        const templateParams = {
+            from_name: formData.name,
+            from_email: formData.email,
+            email: formData.email,
+            subject: formData.subject,
+            message: formData.message,
+        };
+
+        emailjs.send(
+            'service_mnbaivl',
+            'template_at0a1tc',
+            templateParams,
+            'Sm73OB1zxE1cjibi2'
+        )
+        .then(() => {
+            setStatus('success');
+            setFormData({ name: '', email: '', subject: '', message: '' });
+            setTimeout(() => setStatus(''), 3000);
+        })
+        .catch(() => {
+            setStatus('error');
+            setTimeout(() => setStatus(''), 3000);
+        });
     };
 
     const contactInfo = [
         {
         icon: Mail,
         title: 'Email',
-        value: 'your.email@example.com',
-        link: 'mailto:your.email@example.com'
+        value: 'i.ashley0330@gmail.com',
+        link: 'https://mail.google.com/mail/?view=cm&to=i.ashley0330@gmail.com'
         },
         {
         icon: Phone,
         title: 'Phone',
-        value: '+1 (555) 123-4567',
-        link: 'tel:+15551234567'
+        value: '+63 926 154 0612',
+        link: 'tel:+639261540612'
+        },
+        {
+        icon: Instagram,
+        title: 'Instagram',
+        value: '@carrydashes',             
+        link: 'https://instagram.com/carrydashes' 
         },
         {
         icon: MapPin,
         title: 'Location',
-        value: 'San Francisco, CA',
+        value: 'Cebu, Philippines',
         link: null
         }
     ];
@@ -148,6 +170,8 @@ const Contact = () => {
                         'Sending...'
                     ) : status === 'success' ? (
                         '✓ Message Sent!'
+                    ) : status === 'error' ? (
+                        '✗ Failed. Try Again.'
                     ) : (
                         <>
                         <Send size={18} />
