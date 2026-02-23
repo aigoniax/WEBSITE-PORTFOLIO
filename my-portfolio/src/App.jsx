@@ -9,6 +9,7 @@ import Contact from './pages/Contact';
 function App() {
   return (
     <Router>
+      <div id="lightbox-root"></div>
       {/* Aurora Background */}
       <div className="aurora-bg">
         <div className="aurora-blob"></div>

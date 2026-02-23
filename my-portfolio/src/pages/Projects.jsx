@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FaGithub } from 'react-icons/fa';
 import { FaFigma } from 'react-icons/fa6';
+import { createPortal } from 'react-dom';
 import { ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
 
 import ochLanding from '../assets/och-landing.png';
@@ -14,6 +15,7 @@ import csHome from '../assets/cs-home.png';
 
 const ImageCarousel = ({ images, title }) => {
     const [current, setCurrent] = useState(0);
+    const [lightbox, setLightbox] = useState(false);
 
     const prev = (e) => {
         e.stopPropagation();
@@ -26,43 +28,177 @@ const ImageCarousel = ({ images, title }) => {
     };
 
     return (
-        <div className="relative h-48 overflow-hidden bg-ocean-secondary/20 group/carousel">
-            <img
-                src={images[current]}
-                alt={`${title} screenshot ${current + 1}`}
-                className="w-full h-full object-cover transition-all duration-500"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-
-            {images.length > 1 && (
-                <>
+        <>
+            {lightbox && createPortal(
+                <div
+                    style={{
+                        position: 'fixed',
+                        top: 0, left: 0, right: 0, bottom: 0,
+                        zIndex: 9999,
+                        backgroundColor: 'rgba(0,0,0,0.92)',
+                        backdropFilter: 'blur(8px)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                    }}
+                    onClick={() => setLightbox(false)}
+                >
                     <button
-                        onClick={prev}
-                        className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 hover:bg-black/70"
+                        onClick={() => setLightbox(false)}
+                        style={{
+                            position: 'absolute',
+                            top: '20px',
+                            right: '24px',
+                            color: 'white',
+                            fontSize: '28px',
+                            fontWeight: 'bold',
+                            background: 'none',
+                            border: 'none',
+                            cursor: 'pointer',
+                        }}
                     >
-                        <ChevronLeft size={16} />
-                    </button>
-                    <button
-                        onClick={next}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 hover:bg-black/70"
-                    >
-                        <ChevronRight size={16} />
+                        ✕
                     </button>
 
-                    <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5">
-                        {images.map((_, i) => (
-                            <button
-                                key={i}
-                                onClick={(e) => { e.stopPropagation(); setCurrent(i); }}
-                                className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
-                                    i === current ? 'bg-white w-3' : 'bg-white/50'
-                                }`}
-                            />
-                        ))}
-                    </div>
-                </>
+                    {images.length > 1 && (
+                        <button
+                            onClick={(e) => { e.stopPropagation(); setCurrent((current - 1 + images.length) % images.length); }}
+                            style={{
+                                position: 'absolute',
+                                left: '20px',
+                                top: '50%',
+                                transform: 'translateY(-50%)',
+                                background: 'rgba(255,255,255,0.15)',
+                                border: 'none',
+                                borderRadius: '50%',
+                                width: '48px',
+                                height: '48px',
+                                color: 'white',
+                                fontSize: '22px',
+                                cursor: 'pointer',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                            }}
+                        >
+                            ‹
+                        </button>
+                    )}
+
+                    {images.length > 1 && (
+                        <button
+                            onClick={(e) => { e.stopPropagation(); setCurrent((current + 1) % images.length); }}
+                            style={{
+                                position: 'absolute',
+                                right: '20px',
+                                top: '50%',
+                                transform: 'translateY(-50%)',
+                                background: 'rgba(255,255,255,0.15)',
+                                border: 'none',
+                                borderRadius: '50%',
+                                width: '48px',
+                                height: '48px',
+                                color: 'white',
+                                fontSize: '22px',
+                                cursor: 'pointer',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                            }}
+                        >
+                            ›
+                        </button>
+                    )}
+
+                    {images.length > 1 && (
+                        <div style={{
+                            position: 'absolute',
+                            bottom: '20px',
+                            left: '50%',
+                            transform: 'translateX(-50%)',
+                            display: 'flex',
+                            gap: '8px',
+                        }}>
+                            {images.map((_, i) => (
+                                <button
+                                    key={i}
+                                    onClick={(e) => { e.stopPropagation(); setCurrent(i); }}
+                                    style={{
+                                        width: i === current ? '24px' : '8px',
+                                        height: '8px',
+                                        borderRadius: '999px',
+                                        background: i === current ? 'white' : 'rgba(255,255,255,0.4)',
+                                        border: 'none',
+                                        cursor: 'pointer',
+                                        transition: 'all 0.3s',
+                                    }}
+                                />
+                            ))}
+                        </div>
+                    )}
+
+                    <img
+                        src={images[current]}
+                        alt={`${title} screenshot ${current + 1}`}
+                        style={{
+                            maxWidth: '80vw',
+                            maxHeight: '85vh',
+                            objectFit: 'contain',
+                            borderRadius: '12px',
+                            boxShadow: '0 0 60px rgba(0,0,0,0.8)',
+                        }}
+                        onClick={(e) => e.stopPropagation()}
+                    />
+                </div>,
+                document.getElementById('lightbox-root')
             )}
-        </div>
+
+            <div
+                className="relative h-48 overflow-hidden bg-ocean-secondary/20 group/carousel cursor-pointer"
+                onClick={() => setLightbox(true)}
+            >
+                <img
+                    src={images[current]}
+                    alt={`${title} screenshot ${current + 1}`}
+                    className="w-full h-full object-cover transition-all duration-500"
+                />
+                <div className="absolute inset-0 bg-black/0 group-hover/carousel:bg-black/20 transition-all duration-300 flex items-center justify-center">
+                    <span className="text-white text-sm font-medium opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 bg-black/50 px-3 py-1 rounded-full">
+                        🔍 Click to enlarge
+                    </span>
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>
+
+                {images.length > 1 && (
+                    <>
+                        <button
+                            onClick={prev}
+                            className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 hover:bg-black/70"
+                        >
+                            <ChevronLeft size={16} />
+                        </button>
+                        <button
+                            onClick={next}
+                            className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 hover:bg-black/70"
+                        >
+                            <ChevronRight size={16} />
+                        </button>
+
+                        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5">
+                            {images.map((_, i) => (
+                                <button
+                                    key={i}
+                                    onClick={(e) => { e.stopPropagation(); setCurrent(i); }}
+                                    className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
+                                        i === current ? 'bg-white w-3' : 'bg-white/50'
+                                    }`}
+                                />
+                            ))}
+                        </div>
+                    </>
+                )}
+            </div>
+        </>
     );
 };
 
