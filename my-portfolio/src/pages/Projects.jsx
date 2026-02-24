@@ -12,6 +12,9 @@ import komyouHome from '../assets/komyou+-home.png';
 import komyouRide from '../assets/komyou+-ride.png';
 import csSignin from '../assets/cs-signin.png';
 import csHome from '../assets/cs-home.png';
+import rlLogin from '../assets/rl-login.jpg';
+import rlHome from '../assets/rl-home.jpg';
+import rlBook from '../assets/rl-book.jpg';
 
 const ImageCarousel = ({ images, title }) => {
     const [current, setCurrent] = useState(0);
@@ -252,11 +255,11 @@ const Projects = () => {
         },
         {
             title: 'ReadLog',
-            description: 'Coming soon.',
-            images: ['https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800&q=80'],
+            description: 'A mobile book management app that lets users track their reading journey — add, remove, and search books, set reading statuses, write notes and reviews, and discover free books online, all in one place.',
+            images: [rlLogin, rlHome, rlBook],
             category: 'Mobile Apps',
             tags: ['Kotlin'],
-            github: null,
+            github: 'https://github.com/aigoniax/ReadLog',
             demo: null,
         },
         {
