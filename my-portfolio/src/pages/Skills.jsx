@@ -5,49 +5,52 @@ const Skills = () => {
         {
         icon: Laptop,
         title: 'Frontend Development',
-        color: 'from-pink-400 to-purple-500',
         skills: ['React', 'Tailwind CSS', 'HTML', 'CSS', 'JavaScript']
         },
         {
         icon: Server,
         title: 'Backend Development',
-        color: 'from-blue-400 to-cyan-500',
         skills: ['Java', 'Python', 'Django']
         },
         {
         icon: Smartphone,
         title: 'Mobile Development',
-        color: 'from-green-400 to-teal-500',
         skills: ['Kotlin', 'iOS/Android']
         },
         {
         icon: Gamepad2,
         title: 'Game Development',
-        color: 'from-orange-400 to-red-500',
         skills: ['Game Design', 'Story Writing', 'Bug Testing', 'Feature Implementation']
         },
         {
         icon: Database,
         title: 'Database',
-        color: 'from-indigo-400 to-purple-500',
         skills: ['MySQL', 'PostgreSQL', 'SQL']
         },
         {
         icon: Palette,
         title: 'Design & Tools',
-        color: 'from-yellow-400 to-orange-500',
         skills: ['Figma', 'Canva', 'UI/UX', 'Prototyping', 'Wireframing', 'Graphic Design', 'Thumbnails']
         }
     ];
 
-    const tools = [
-        'Git', 'GitHub', 'VS Code'
-    ];
+    const tools = ['Git', 'GitHub', 'VS Code'];
+
+    const cardStyle = {
+        border: '1px solid rgba(114, 47, 55, 0.15)',
+        boxShadow: '0 4px 24px rgba(114, 47, 55, 0.08)',
+        transition: 'box-shadow 0.3s ease, border-color 0.3s ease',
+    };
+
+    const cardHoverStyle = {
+        border: '1px solid rgba(201, 169, 110, 0.6)',
+        boxShadow: '0 0 0 1px rgba(201, 169, 110, 0.4), 0 0 24px rgba(201, 169, 110, 0.25)',
+    };
 
     return (
         <div className="min-h-screen py-20 px-4">
         <div className="max-w-7xl mx-auto">
-            
+
             <div className="text-center mb-16">
             <h1 className="text-4xl md:text-5xl font-bold text-ocean-primary mb-4">
                 Skills & Expertise
@@ -62,13 +65,16 @@ const Skills = () => {
             {skillCategories.map((category, index) => {
                 const IconComponent = category.icon;
                 return (
-                <div key={index} className="glass rounded-2xl p-8 relative" style={{
-                    border: '1px solid transparent',
-                    backgroundClip: 'padding-box',
-                    boxShadow: '0 0 0 1px rgba(167, 139, 250, 0.3), 0 0 20px rgba(167, 139, 250, 0.08)'
-                }}>
-                    <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${category.color} flex items-center justify-center mb-6`}>
-                    <IconComponent size={32} className="text-white" />
+                <div
+                    key={index}
+                    className="glass rounded-2xl p-8"
+                    style={cardStyle}
+                    onMouseEnter={e => Object.assign(e.currentTarget.style, cardHoverStyle)}
+                    onMouseLeave={e => Object.assign(e.currentTarget.style, cardStyle)}
+                >
+                    <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6"
+                        style={{ background: 'linear-gradient(135deg, #C9A96E, #B8860B)' }}>
+                        <IconComponent size={32} className="text-white" />
                     </div>
                     <h3 className="text-xl font-bold text-ocean-primary mb-4">{category.title}</h3>
                     <div className="flex flex-wrap gap-2">
@@ -83,7 +89,7 @@ const Skills = () => {
             })}
             </div>
 
-            <div className="glass rounded-2xl p-8">
+            <div className="glass rounded-2xl p-8" style={cardStyle}>
             <h3 className="text-2xl font-bold text-ocean-primary text-center mb-8">Development Tools</h3>
             <div className="flex flex-wrap justify-center gap-4">
                 {tools.map((tool, index) => (
@@ -94,21 +100,24 @@ const Skills = () => {
             </div>
             </div>
 
-            {/* Soft Skills Section */}
-            <div className="glass rounded-2xl p-8 mt-8">
+            <div className="glass rounded-2xl p-8 mt-8" style={cardStyle}>
             <h3 className="text-2xl font-bold text-ocean-primary text-center mb-8">Soft Skills</h3>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 {[
-                { label: 'Leadership', desc: 'Led multiple academic project teams' },
+                { label: 'Leadership',          desc: 'Led multiple academic project teams' },
                 { label: 'Attention to Detail', desc: 'Ensures correctness and quality in every task' },
-                { label: 'Communication', desc: 'Clearly conveys ideas and updates to teammates' },
-                { label: 'Quality-Driven', desc: 'Consistently checks progress and output accuracy' },
-                { label: 'Teamwork', desc: 'Collaborative and reliable in group settings' },
-                { label: 'Adaptability', desc: 'Embraces new tasks and responsibilities with a flexible and open mindset' },
+                { label: 'Communication',       desc: 'Clearly conveys ideas and updates to teammates' },
+                { label: 'Quality-Driven',      desc: 'Consistently checks progress and output accuracy' },
+                { label: 'Teamwork',            desc: 'Collaborative and reliable in group settings' },
+                { label: 'Adaptability',        desc: 'Embraces new tasks and responsibilities with a flexible and open mindset' },
                 ].map((soft, index) => (
-                <div key={index} className="glass-dark rounded-xl p-5" style={{
-                    boxShadow: '0 0 0 1px rgba(167, 139, 250, 0.3), 0 0 20px rgba(167, 139, 250, 0.08)'
-                }}>
+                <div
+                    key={index}
+                    className="glass-dark rounded-xl p-5"
+                    style={cardStyle}
+                    onMouseEnter={e => Object.assign(e.currentTarget.style, cardHoverStyle)}
+                    onMouseLeave={e => Object.assign(e.currentTarget.style, cardStyle)}
+                >
                     <h4 className="text-ocean-primary font-bold text-base mb-1">{soft.label}</h4>
                     <p className="text-ocean-text/70 text-sm">{soft.desc}</p>
                 </div>
