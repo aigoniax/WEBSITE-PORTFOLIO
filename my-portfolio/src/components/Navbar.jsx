@@ -1,81 +1,86 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
+import { Home, User, Wrench, FolderOpen, Mail, ChevronRight } from 'lucide-react';
 
 const Navbar = () => {
-    const [isOpen, setIsOpen] = useState(false);
+    const [hovered, setHovered] = useState(null);
     const location = useLocation();
 
     const navLinks = [
-        { name: 'Home', path: '/' },
-        { name: 'About', path: '/about' },
-        { name: 'Skills', path: '/skills' },
-        { name: 'Projects', path: '/projects' },
-        { name: 'Contact', path: '/contact' },
+        { name: 'Home',     path: '/',         icon: Home },
+        { name: 'About',    path: '/about',    icon: User },
+        { name: 'Skills',   path: '/skills',   icon: Wrench },
+        { name: 'Projects', path: '/projects', icon: FolderOpen },
+        { name: 'Contact',  path: '/contact',  icon: Mail },
     ];
 
     const isActive = (path) => location.pathname === path;
 
     return (
-        <nav className="fixed top-0 left-0 right-0 z-50 glass">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-between items-center h-16">
-            {/* Logo */}
-            <Link to="/" className="flex items-center space-x-2">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-ocean-primary to-ocean-accent flex items-center justify-center text-white font-bold text-lg shadow-lg">
-                AI
+        <nav
+            className="fixed left-0 top-0 h-full z-50 flex flex-col items-center py-8 gap-2"
+            style={{
+                width: '72px',
+                background: 'rgba(255,255,255,0.95)',
+                borderRight: '1px solid rgba(114, 47, 55, 0.12)',
+                boxShadow: '2px 0 20px rgba(114, 47, 55, 0.06)',
+            }}
+        >
+            {/* AI Logo */}
+            <Link to="/" className="mb-8">
+                <div
+                    className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-md transition-transform duration-300 hover:scale-110"
+                    style={{ background: 'linear-gradient(135deg, #722F37, #9B3A44)' }}
+                >
+                    AI
                 </div>
             </Link>
 
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex space-x-1">
-                {navLinks.map((link) => (
-                <Link
-                    key={link.path}
-                    to={link.path}
-                    className={`px-4 py-2 transition-all duration-300 relative group ${
-                        isActive(link.path)
-                            ? 'text-ocean-primary font-semibold'
-                            : 'text-ocean-text hover:text-ocean-primary'
-                        }`}
-                >
-                    {link.name}
-                    <span className={`absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-ocean-primary to-ocean-accent rounded-full transition-all duration-300 ${
-                        isActive(link.path) ? 'w-full' : 'w-0 group-hover:w-full'
-                    }`}></span>
-                </Link>
-                ))}
+            {/* Decorative line */}
+            <div className="w-8 h-px mb-6" style={{ background: 'linear-gradient(to right, transparent, #C9A96E, transparent)' }}></div>
+
+            {/* Nav Links */}
+            <div className="flex flex-col items-center gap-1 flex-1">
+                {navLinks.map((link) => {
+                    const Icon = link.icon;
+                    const active = isActive(link.path);
+                    return (
+                        <div key={link.path} className="relative flex items-center">
+                            <Link
+                                to={link.path}
+                                onMouseEnter={() => setHovered(link.path)}
+                                onMouseLeave={() => setHovered(null)}
+                                className="flex flex-col items-center justify-center w-12 h-12 rounded-xl transition-all duration-300"
+                                style={{
+                                    color: active ? '#722F37' : '#1C1414',
+                                    background: active ? 'rgba(114, 47, 55, 0.08)' : 'transparent',
+                                    borderLeft: active ? '3px solid #722F37' : '3px solid transparent',
+                                }}
+                            >
+                                <Icon size={20} />
+                            </Link>
+
+                            {/* Hover label tooltip */}
+                            {hovered === link.path && (
+                                <div
+                                    className="absolute left-14 flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap pointer-events-none"
+                                    style={{
+                                        background: '#722F37',
+                                        color: 'white',
+                                        boxShadow: '0 4px 12px rgba(114, 47, 55, 0.3)',
+                                    }}
+                                >
+                                    <ChevronRight size={12} />
+                                    {link.name}
+                                </div>
+                            )}
+                        </div>
+                    );
+                })}
             </div>
 
-            {/* Mobile Menu Button */}
-            <button
-                onClick={() => setIsOpen(!isOpen)}
-                className="md:hidden p-2 rounded-lg text-ocean-text hover:bg-ocean-secondary/30 transition-colors"
-            >
-                {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-            </div>
-
-            {/* Mobile Navigation */}
-            {isOpen && (
-            <div className="md:hidden pb-4 space-y-2">
-                {navLinks.map((link) => (
-                <Link
-                    key={link.path}
-                    to={link.path}
-                    onClick={() => setIsOpen(false)}
-                    className={`block px-4 py-2 rounded-lg transition-all duration-300 ${
-                    isActive(link.path)
-                        ? 'bg-ocean-primary text-white'
-                        : 'text-ocean-text hover:bg-ocean-secondary/30'
-                    }`}
-                >
-                    {link.name}
-                </Link>
-                ))}
-            </div>
-            )}
-        </div>
+            {/* Bottom decorative line */}
+            <div className="w-8 h-px mt-4" style={{ background: 'linear-gradient(to right, transparent, #C9A96E, transparent)' }}></div>
         </nav>
     );
 };

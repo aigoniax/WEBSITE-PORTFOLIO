@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import SocialSidebar from './components/SocialSidebar';
 import Home from './pages/Home';
 import About from './pages/About';
 import Skills from './pages/Skills';
@@ -10,13 +11,9 @@ function App() {
   return (
     <Router>
       <div id="lightbox-root"></div>
-      {/* Aurora Background */}
-      <div className="aurora-bg">
-        <div className="aurora-blob"></div>
-      </div>
-
-      <div className="min-h-screen flex flex-col">
-        <Navbar />
+      <Navbar />
+      <SocialSidebar />
+      <div className="min-h-screen flex flex-col pl-20">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
