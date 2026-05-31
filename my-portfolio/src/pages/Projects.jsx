@@ -145,15 +145,6 @@ const Projects = () => {
             demoIcon: 'figma'
         },
         {
-            title: 'Number System Conversion',
-            description: 'Coming soon.',
-            images: ['https://images.unsplash.com/photo-1509228468518-180dd4864904?w=800&q=80'],
-            category: 'Web Apps',
-            tags: ['JavaScript', 'HTML', 'CSS'],
-            github: null,
-            demo: null,
-        },
-        {
             title: 'ReadLog',
             description: 'A mobile book management app that lets users track their reading journey — add, remove, and search books, set reading statuses, write notes and reviews, and discover free books online, all in one place.',
             images: [rlLogin, rlHome, rlBook],
@@ -172,13 +163,15 @@ const Projects = () => {
             demo: null,
         },
         {
-            title: 'Fashion Website',
-            description: 'Coming soon.',
-            images: ['https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80'],
+            title: 'AgriBridge',
+            description: 'A web and mobile marketplace that connects local farmers in Cebu directly to fresh produce buyers — eliminating middlemen, reducing food waste, and enabling cash-on-pickup orders with built-in chat.',
+            images: [ab1, ab2, ab3],
             category: 'Web Apps',
-            tags: ['HTML', 'CSS', 'JavaScript'],
+            tags: ['React', 'Django', 'Mobile App'],
             github: null,
-            demo: null,
+            demo: 'https://agribridge-frontend.onrender.com',
+            demoLabel: 'Live Demo',
+            demoIcon: 'link'
         },
     ];
 

@@ -15,7 +15,7 @@ const Skills = () => {
         {
         icon: Smartphone,
         title: 'Mobile Development',
-        skills: ['Kotlin', 'iOS/Android']
+        skills: ['Kotlin', 'Android']
         },
         {
         icon: Gamepad2,

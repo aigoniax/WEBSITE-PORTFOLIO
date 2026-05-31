@@ -3,7 +3,7 @@ import { Code, Palette, Rocket, Users } from 'lucide-react';
 const About = () => {
     const stats = [
         { icon: Code,    label: '3+ Years',        sublabel: 'Coding & Development Experience' },
-        { icon: Rocket,  label: '10+ Projects',     sublabel: 'Academic & Personal Projects' },
+        { icon: Rocket,  label: '5+ Projects',     sublabel: 'Academic & Personal Projects' },
         { icon: Users,   label: 'Detail-Oriented',  sublabel: 'Focused on Quality & Precision' },
         { icon: Palette, label: 'Creative',          sublabel: 'Graphic Design & Branding' },
     ];
