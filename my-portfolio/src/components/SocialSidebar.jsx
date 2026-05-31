@@ -15,11 +15,15 @@ const linkStyle = {
 const handleEnter = (e) => {
     e.currentTarget.style.background = '#722F37';
     e.currentTarget.style.color = 'white';
+    e.currentTarget.style.transform = 'scale(1.12)';
+    e.currentTarget.style.boxShadow = '0 4px 16px rgba(114, 47, 55, 0.25)';
 };
 
 const handleLeave = (e) => {
     e.currentTarget.style.background = 'rgba(114, 47, 55, 0.06)';
     e.currentTarget.style.color = '#722F37';
+    e.currentTarget.style.transform = 'scale(1)';
+    e.currentTarget.style.boxShadow = 'none';
 };
 
 const SocialSidebar = () => {
@@ -27,8 +31,9 @@ const SocialSidebar = () => {
         <div
             className="fixed right-0 top-0 h-full z-50 flex flex-col items-center justify-center gap-4 px-3"
             style={{
-                borderLeft: '1px solid rgba(114, 47, 55, 0.12)',
-                boxShadow: '-2px 0 20px rgba(114, 47, 55, 0.06)',
+                borderLeft: '1px solid rgba(114, 47, 55, 0.1)',
+                boxShadow: '-4px 0 24px rgba(114, 47, 55, 0.1), -2px 0 8px rgba(114, 47, 55, 0.06)',
+                background: 'rgba(255,255,255,0.98)',
             }}
         >
             <div

@@ -15,50 +15,23 @@ import csHome from '../assets/cs-home.png';
 import rlLogin from '../assets/rl-login.jpg';
 import rlHome from '../assets/rl-home.jpg';
 import rlBook from '../assets/rl-book.jpg';
-
-const cardStyle = {
-    border: '1px solid rgba(114, 47, 55, 0.15)',
-    boxShadow: '0 4px 24px rgba(114, 47, 55, 0.08)',
-    transition: 'box-shadow 0.3s ease, border-color 0.3s ease',
-};
-
-const cardHoverStyle = {
-    border: '1px solid rgba(114, 47, 55, 0.8)',
-    boxShadow: '0 0 0 2px rgba(114, 47, 55, 0.4), 0 0 40px rgba(114, 47, 55, 0.35), 0 0 80px rgba(114, 47, 55, 0.15)',
-};
+import ab1 from '../assets/ab1.png';
+import ab2 from '../assets/ab2.png';
+import ab3 from '../assets/ab3.png';
 
 const ImageCarousel = ({ images, title }) => {
     const [current, setCurrent] = useState(0);
     const [lightbox, setLightbox] = useState(false);
 
-    const prev = (e) => {
-        e.stopPropagation();
-        setCurrent((current - 1 + images.length) % images.length);
-    };
-
-    const next = (e) => {
-        e.stopPropagation();
-        setCurrent((current + 1) % images.length);
-    };
+    const prev = (e) => { e.stopPropagation(); setCurrent((current - 1 + images.length) % images.length); };
+    const next = (e) => { e.stopPropagation(); setCurrent((current + 1) % images.length); };
 
     return (
         <>
             {lightbox && createPortal(
-                <div
-                    style={{
-                        position: 'fixed',
-                        top: 0, left: 0, right: 0, bottom: 0,
-                        zIndex: 9999,
-                        backgroundColor: 'rgba(0,0,0,0.92)',
-                        backdropFilter: 'blur(8px)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                    }}
-                    onClick={() => setLightbox(false)}
-                >
+                <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, zIndex: 9999, backgroundColor: 'rgba(0,0,0,0.92)', backdropFilter: 'blur(8px)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                    onClick={() => setLightbox(false)}>
                     <button onClick={() => setLightbox(false)} style={{ position: 'absolute', top: '20px', right: '24px', color: 'white', fontSize: '28px', fontWeight: 'bold', background: 'none', border: 'none', cursor: 'pointer' }}>✕</button>
-
                     {images.length > 1 && (
                         <button onClick={(e) => { e.stopPropagation(); setCurrent((current - 1 + images.length) % images.length); }}
                             style={{ position: 'absolute', left: '20px', top: '50%', transform: 'translateY(-50%)', background: 'rgba(255,255,255,0.15)', border: 'none', borderRadius: '50%', width: '48px', height: '48px', color: 'white', fontSize: '22px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>‹</button>
@@ -82,7 +55,7 @@ const ImageCarousel = ({ images, title }) => {
                 document.getElementById('lightbox-root')
             )}
 
-            <div className="relative h-48 overflow-hidden bg-ocean-secondary/20 group/carousel cursor-pointer" onClick={() => setLightbox(true)}>
+            <div className="relative h-56 overflow-hidden bg-ocean-secondary/20 group/carousel cursor-pointer" onClick={() => setLightbox(true)}>
                 <img src={images[current]} alt={`${title} screenshot ${current + 1}`} className="w-full h-full object-cover transition-all duration-500" />
                 <div className="absolute inset-0 bg-black/0 group-hover/carousel:bg-black/20 transition-all duration-300 flex items-center justify-center">
                     <span className="text-white text-sm font-medium opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 bg-black/50 px-3 py-1 rounded-full">🔍 Click to enlarge</span>
@@ -107,6 +80,7 @@ const ImageCarousel = ({ images, title }) => {
 
 const Projects = () => {
     const [filter, setFilter] = useState('All Projects');
+    const [hoveredCard, setHoveredCard] = useState(null);
 
     const categories = ['All Projects', 'Web Apps', 'Mobile Apps', 'Figma'];
 
@@ -117,7 +91,7 @@ const Projects = () => {
             images: [ochLanding, ochSignin, ochDashboard],
             category: 'Web Apps',
             tags: ['Django', 'Python', 'HTML'],
-            github: 'https://github.com/aigoniax/WEBSITE-PORTFOLIO',
+            github: 'https://github.com/aigoniax/CSIT327-G8-OPENCODEHUB.git',
             demo: 'https://csit327-g8-opencodehub-mciy.onrender.com/',
             demoLabel: 'Live Demo',
             demoIcon: 'link'
@@ -179,74 +153,98 @@ const Projects = () => {
         ? projects
         : projects.filter(project => project.category === filter);
 
+    const getCardStyle = (id) => ({
+        border: '1px solid rgba(114, 47, 55, 0.12)',
+        borderLeft: hoveredCard === id ? '4px solid #722F37' : '4px solid transparent',
+        boxShadow: hoveredCard === id
+            ? '0 12px 36px rgba(114, 47, 55, 0.14), 0 4px 16px rgba(114, 47, 55, 0.08)'
+            : '0 2px 12px rgba(114, 47, 55, 0.06)',
+        transform: hoveredCard === id ? 'translateY(-4px)' : 'translateY(0)',
+        transition: 'all 0.3s ease',
+    });
+
     return (
         <div className="min-h-screen py-20 px-4">
         <div className="max-w-7xl mx-auto">
 
             <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-5xl font-bold text-ocean-primary mb-4">Featured Projects</h1>
-            <div className="w-24 h-1 bg-gradient-to-r from-ocean-primary to-ocean-accent mx-auto rounded-full mb-6"></div>
-            <p className="text-lg text-ocean-text/70 max-w-2xl mx-auto">Explore some of my work across web, mobile, and design</p>
+                <h1 className="text-4xl md:text-5xl font-bold text-ocean-primary mb-4">Featured Projects</h1>
+                <div className="w-24 h-1 bg-gradient-to-r from-ocean-primary to-ocean-accent mx-auto rounded-full mb-6"></div>
+                <p className="text-lg text-ocean-text/70 max-w-2xl mx-auto">Explore some of my work across web, mobile, and design</p>
             </div>
 
             <div className="flex flex-wrap justify-center gap-4 mb-12">
             {categories.map((category) => (
                 <button key={category} onClick={() => setFilter(category)}
                 className={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${
-                    filter === category
-                    ? 'text-white shadow-lg scale-105'
-                    : 'glass-dark text-ocean-text'
+                    filter === category ? 'text-white shadow-lg scale-105' : 'glass-dark text-ocean-text'
                 }`}
                 style={filter === category
                     ? { background: 'linear-gradient(135deg, #722F37, #9B3A44)' }
                     : { border: '1px solid rgba(114, 47, 55, 0.15)' }
-                }
-                >
+                }>
                 {category}
                 </button>
             ))}
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredProjects.map((project, index) => (
+            {filteredProjects.map((project, index) => {
+                const id = `project-${index}`;
+                const isHovered = hoveredCard === id;
+                return (
                 <div
                     key={index}
                     className="glass rounded-2xl overflow-hidden"
-                    style={cardStyle}
-                    onMouseEnter={e => Object.assign(e.currentTarget.style, cardHoverStyle)}
-                    onMouseLeave={e => Object.assign(e.currentTarget.style, cardStyle)}
+                    style={getCardStyle(id)}
+                    onMouseEnter={() => setHoveredCard(id)}
+                    onMouseLeave={() => setHoveredCard(null)}
                 >
-                <ImageCarousel images={project.images} title={project.title} />
-                <div className="p-6 space-y-4">
-                    <h3 className="text-xl font-bold text-ocean-primary">{project.title}</h3>
-                    <p className="text-ocean-text/70 text-sm leading-relaxed">{project.description}</p>
-                    <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag, tagIndex) => (
-                        <span key={tagIndex} className="px-3 py-1 glass-dark text-xs text-ocean-text rounded-lg">{tag}</span>
-                    ))}
-                    </div>
-                    <div className="flex gap-3 pt-2 flex-wrap">
-                        {project.github && (
-                            <button onClick={() => window.open(project.github, '_blank')}
-                                className="flex items-center gap-2 px-4 py-2 glass-dark text-ocean-text hover:bg-ocean-primary hover:text-white rounded-lg transition-all duration-300">
-                                <FaGithub size={16} /><span className="text-sm font-medium">Code</span>
-                            </button>
-                        )}
-                        {project.demo && (
-                            <button onClick={() => window.open(project.demo, '_blank')}
-                                className="flex items-center gap-2 px-4 py-2 text-white hover:opacity-90 rounded-lg transition-all duration-300"
-                                style={{ background: 'linear-gradient(135deg, #722F37, #9B3A44)' }}>
-                                {project.demoIcon === 'figma' ? <FaFigma size={16} /> : <ExternalLink size={16} />}
-                                <span className="text-sm font-medium">{project.demoLabel}</span>
-                            </button>
-                        )}
-                        {!project.github && !project.demo && (
-                            <span className="text-ocean-text/40 text-sm italic">Coming soon</span>
-                        )}
+                    <ImageCarousel images={project.images} title={project.title} />
+                    <div className="p-6 space-y-4">
+                        {/* Title with champagne underline on hover */}
+                        <div>
+                            <h3 className="text-xl font-bold text-ocean-primary inline-block">
+                                {project.title}
+                            </h3>
+                            <div style={{
+                                height: '2px',
+                                width: isHovered ? '100%' : '0%',
+                                background: 'linear-gradient(to right, #C9A96E, transparent)',
+                                borderRadius: '999px',
+                                transition: 'width 0.4s ease',
+                                marginTop: '2px',
+                            }} />
+                        </div>
+                        <p className="text-ocean-text/70 text-sm leading-relaxed">{project.description}</p>
+                        <div className="flex flex-wrap gap-2">
+                        {project.tags.map((tag, tagIndex) => (
+                            <span key={tagIndex} className="px-3 py-1 glass-dark text-xs text-ocean-text rounded-lg">{tag}</span>
+                        ))}
+                        </div>
+                        <div className="flex gap-3 pt-2 flex-wrap">
+                            {project.github && (
+                                <button onClick={() => window.open(project.github, '_blank')}
+                                    className="flex items-center gap-2 px-4 py-2 glass-dark text-ocean-text hover:bg-ocean-primary hover:text-white rounded-lg transition-all duration-300">
+                                    <FaGithub size={16} /><span className="text-sm font-medium">Code</span>
+                                </button>
+                            )}
+                            {project.demo && (
+                                <button onClick={() => window.open(project.demo, '_blank')}
+                                    className="flex items-center gap-2 px-4 py-2 text-white hover:opacity-90 rounded-lg transition-all duration-300"
+                                    style={{ background: 'linear-gradient(135deg, #722F37, #9B3A44)' }}>
+                                    {project.demoIcon === 'figma' ? <FaFigma size={16} /> : <ExternalLink size={16} />}
+                                    <span className="text-sm font-medium">{project.demoLabel}</span>
+                                </button>
+                            )}
+                            {!project.github && !project.demo && (
+                                <span className="text-ocean-text/40 text-sm italic">Coming soon</span>
+                            )}
+                        </div>
                     </div>
                 </div>
-                </div>
-            ))}
+                );
+            })}
             </div>
 
         </div>

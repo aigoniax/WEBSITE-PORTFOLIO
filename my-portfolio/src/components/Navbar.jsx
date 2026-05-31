@@ -21,9 +21,9 @@ const Navbar = () => {
             className="fixed left-0 top-0 h-full z-50 flex flex-col items-center py-8 gap-2"
             style={{
                 width: '72px',
-                background: 'rgba(255,255,255,0.95)',
-                borderRight: '1px solid rgba(114, 47, 55, 0.12)',
-                boxShadow: '2px 0 20px rgba(114, 47, 55, 0.06)',
+                background: 'rgba(255,255,255,0.98)',
+                borderRight: '1px solid rgba(114, 47, 55, 0.1)',
+                boxShadow: '4px 0 24px rgba(114, 47, 55, 0.1), 2px 0 8px rgba(114, 47, 55, 0.06)',
             }}
         >
             {/* AI Logo */}
@@ -52,8 +52,8 @@ const Navbar = () => {
                                 onMouseLeave={() => setHovered(null)}
                                 className="flex flex-col items-center justify-center w-12 h-12 rounded-xl transition-all duration-300"
                                 style={{
-                                    color: active ? '#722F37' : '#1C1414',
-                                    background: active ? 'rgba(114, 47, 55, 0.08)' : 'transparent',
+                                    color: active ? '#722F37' : hovered === link.path ? '#722F37' : '#1C1414',
+                                    background: active ? 'rgba(114, 47, 55, 0.08)' : hovered === link.path ? 'rgba(114, 47, 55, 0.06)' : 'transparent',
                                     borderLeft: active ? '3px solid #722F37' : '3px solid transparent',
                                 }}
                             >

@@ -52,6 +52,26 @@ const Home = () => {
                                 style={{ border: '1px solid rgba(114, 47, 55, 0.2)', fontSize: '1rem' }}>
                                 Get In Touch
                             </Link>
+                            {/* CV Button — disabled until CV is ready */}
+                            <div className="relative group">
+                                <button
+                                    disabled
+                                    className="px-8 py-4 rounded-xl font-semibold text-center cursor-not-allowed"
+                                    style={{
+                                        fontSize: '1rem',
+                                        background: 'rgba(114, 47, 55, 0.06)',
+                                        border: '1px dashed rgba(114, 47, 55, 0.3)',
+                                        color: 'rgba(114, 47, 55, 0.45)',
+                                    }}
+                                >
+                                    Download CV
+                                </button>
+                                {/* Tooltip */}
+                                <div className="absolute -top-10 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none"
+                                    style={{ background: '#722F37', color: 'white' }}>
+                                    Coming Soon
+                                </div>
+                            </div>
                         </div>
                     </div>
 
