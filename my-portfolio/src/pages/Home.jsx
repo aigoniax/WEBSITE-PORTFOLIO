@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
+import profilePhoto from '../assets/profile.png';
 
 const Home = () => {
     return (
         <div className="h-screen flex flex-col overflow-hidden relative">
 
-            {/* Decorative background shapes — more visible colors */}
+            {/* Decorative background shapes */}
             <div style={{ position: 'absolute', top: '-60px', right: '120px', width: '380px', height: '380px', borderRadius: '50%', border: '2px solid rgba(114, 47, 55, 0.22)', pointerEvents: 'none' }} />
             <div style={{ position: 'absolute', top: '-20px', right: '160px', width: '240px', height: '240px', borderRadius: '50%', border: '2px solid rgba(201, 169, 110, 0.28)', pointerEvents: 'none' }} />
             <div style={{ position: 'absolute', bottom: '20px', left: '120px', width: '300px', height: '300px', borderRadius: '50%', border: '2px solid rgba(114, 47, 55, 0.18)', pointerEvents: 'none' }} />
@@ -19,7 +20,6 @@ const Home = () => {
             <div className="flex-grow flex items-center justify-center px-12">
                 <div className="max-w-6xl w-full grid md:grid-cols-2 gap-16 items-center">
 
-                    {/* Left — Text */}
                     <div className="space-y-7">
                         <div>
                             <p style={{ fontSize: '1.25rem', fontWeight: '600', color: 'rgba(28,20,20,0.65)', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '12px' }}>
@@ -52,55 +52,40 @@ const Home = () => {
                                 style={{ border: '1px solid rgba(114, 47, 55, 0.2)', fontSize: '1rem' }}>
                                 Get In Touch
                             </Link>
-                            {/* CV Button — disabled until CV is ready */}
-                            <div className="relative group">
-                                <button
-                                    disabled
-                                    className="px-8 py-4 rounded-xl font-semibold text-center cursor-not-allowed"
-                                    style={{
-                                        fontSize: '1rem',
-                                        background: 'rgba(114, 47, 55, 0.06)',
-                                        border: '1px dashed rgba(114, 47, 55, 0.3)',
-                                        color: 'rgba(114, 47, 55, 0.45)',
-                                    }}
-                                >
-                                    Download CV
-                                </button>
-                                {/* Tooltip */}
-                                <div className="absolute -top-10 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none"
-                                    style={{ background: '#722F37', color: 'white' }}>
-                                    Coming Soon
-                                </div>
-                            </div>
+                            {/* CV Button */}
+                            <a
+                                href="/Igonia-Ashley-Resume.pdf"
+                                download
+                                className="px-8 py-4 rounded-xl font-semibold text-center hover:shadow-lg hover:scale-105 transition-all duration-300"
+                                style={{ fontSize: '1rem', border: '1px solid rgba(114, 47, 55, 0.3)', color: '#722F37' }}
+                            >
+                                Download CV
+                            </a>
                         </div>
                     </div>
 
-                    {/* Right — Photo + Badges */}
                     <div className="relative flex items-center justify-center" style={{ height: '520px' }}>
 
                         {/* Decorative rings */}
                         <div style={{ position: 'absolute', width: '460px', height: '550px', borderRadius: '230px', border: '2px solid rgba(201, 169, 110, 0.28)' }} />
                         <div style={{ position: 'absolute', width: '426px', height: '496px', borderRadius: '213px', border: '2px dashed rgba(114, 47, 55, 0.18)' }} />
 
-                        {/* Photo placeholder */}
-                        <div style={{
-                            width: '400px',
-                            height: '480px',
-                            borderRadius: '200px',
-                            background: 'linear-gradient(160deg, rgba(114,47,55,0.07), rgba(201,169,110,0.12))',
-                            border: '2.5px solid rgba(114, 47, 55, 0.18)',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            gap: '10px',
-                            boxShadow: '0 16px 56px rgba(114, 47, 55, 0.12)',
-                        }}>
-                            <div style={{ fontSize: '72px', fontWeight: 'bold', color: 'rgba(114, 47, 55, 0.22)', lineHeight: 1 }}>AI</div>
-                            <div style={{ fontSize: '11px', color: 'rgba(114,47,55,0.32)', letterSpacing: '3px' }}>YOUR PHOTO</div>
-                        </div>
+                        {/* Profile photo */}
+                        <img
+                            src={profilePhoto}
+                            alt="Ashley Igonia"
+                            style={{
+                                width: '400px',
+                                height: '480px',
+                                borderRadius: '200px',
+                                objectFit: 'cover',
+                                objectPosition: 'top',
+                                border: '2.5px solid rgba(114, 47, 55, 0.18)',
+                                boxShadow: '0 16px 56px rgba(114, 47, 55, 0.12)',
+                            }}
+                        />
 
-                        {/* Badge — Available for Work */}
+                        {/* Available for Work */}
                         <div style={{
                             position: 'absolute', top: '30px', right: '-10px',
                             background: 'white', border: '1px solid rgba(114, 47, 55, 0.2)',
@@ -113,7 +98,7 @@ const Home = () => {
                             Available for Work
                         </div>
 
-                        {/* Badge — Based in Cebu */}
+                        {/* Based in Cebu */}
                         <div style={{
                             position: 'absolute', bottom: '40px', left: '-10px',
                             background: 'white', border: '1px solid rgba(201, 169, 110, 0.35)',

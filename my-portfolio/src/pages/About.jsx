@@ -1,4 +1,5 @@
 import { Code, Palette, Rocket, Users } from 'lucide-react';
+import profilePhoto from '../assets/profile.png';
 
 const About = () => {
     const stats = [
@@ -22,11 +23,14 @@ const About = () => {
                 <div className="grid md:grid-cols-2 gap-6 mb-6">
                     <div className="glass rounded-3xl p-8 flex flex-col items-center justify-center min-h-64 space-y-6"
                         style={{ boxShadow: '0 8px 48px rgba(114, 47, 55, 0.1)' }}>
-                        <div className="w-48 h-48 mx-auto glass-dark rounded-full flex items-center justify-center text-7xl font-bold text-ocean-primary">
-                            YN
-                        </div>
+                        <img
+                            src={profilePhoto}
+                            alt="Ashley Igonia"
+                            className="w-48 h-48 mx-auto rounded-full object-cover"
+                            style={{ border: '3px solid rgba(114, 47, 55, 0.15)', boxShadow: '0 8px 32px rgba(114, 47, 55, 0.12)' }}
+                        />
                         <div className="text-center">
-                            <h2 className="text-3xl font-bold text-ocean-text mb-2">Your Name</h2>
+                            <h2 className="text-3xl font-bold text-ocean-text mb-2">Ashley Igonia</h2>
                             <p className="text-ocean-secondary font-semibold text-lg">IT Student & Creative Enthusiast</p>
                         </div>
                     </div>
