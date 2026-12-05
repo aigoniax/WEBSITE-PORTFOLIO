@@ -16,12 +16,12 @@ const languages = ['Python', 'Java', 'Kotlin', 'JavaScript', 'C'];
 const tools = ['Git', 'GitHub', 'VS Code', 'IntelliJ IDEA', 'Android Studio', 'Postman', 'Figma'];
 
 const softSkills = [
-    { label: 'Leadership',              desc: 'Led a five-member capstone team from proposal to an international conference' },
-    { label: 'Organization',            desc: 'Plans tasks, timelines, and documentation so the team stays on track' },
-    { label: 'Communication',           desc: 'Best Presenter at ICEEL 2026; explains ideas clearly to any audience' },
-    { label: 'Attention to Detail',     desc: 'Checks work for correctness and quality before it ships' },
-    { label: 'Analytical Problem-Solving', desc: 'Breaks problems down and works through them step by step' },
-    { label: 'Adaptability',            desc: 'Takes on new tasks and roles with a flexible, open mindset' },
+    { label: 'Leadership',                 desc: 'Often steps up to lead group projects, setting clear goals, dividing the work, and keeping the team organized and supported' },
+    { label: 'Organization',               desc: 'Keeps tasks, files, and deadlines in order, whether working alone or with a team' },
+    { label: 'Communication',              desc: 'Shares ideas clearly in writing and in conversation, and listens closely to understand others' },
+    { label: 'Attention to Detail',        desc: 'Double-checks work for accuracy before calling it done' },
+    { label: 'Analytical Problem-Solving', desc: 'Breaks problems into smaller parts and works through them step by step' },
+    { label: 'Adaptability',               desc: 'Learns new tools quickly and adjusts when plans or roles change' },
 ];
 
 const Skills = () => {
