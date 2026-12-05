@@ -40,7 +40,7 @@ const milestones = [
         date: '2027',
         title: 'Graduation (expected)',
         place: 'BS Information Technology, CIT-U',
-        detail: 'Ready for my first role in tech, as a developer and a leader.',
+        detail: 'Excited to start my first role in tech and keep learning.',
         upcoming: true,
     },
 ];
