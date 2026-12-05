@@ -1,76 +1,88 @@
-import { Code, Palette, Rocket, Users } from 'lucide-react';
-import profilePhoto from '../assets/profile.png';
+import { Code, Rocket, Award, Users, Download } from 'lucide-react';
+import profilePhoto from '../assets/profile.webp';
+import PageHeader from '../components/PageHeader';
+import Reveal from '../components/Reveal';
+
+const highlights = [
+    { icon: Code,   label: '3+ years',       sublabel: 'Coding and development experience' },
+    { icon: Rocket, label: '6 projects',     sublabel: 'Web, mobile, and design work' },
+    { icon: Users,  label: 'Project lead',   sublabel: 'Five-member capstone team' },
+    { icon: Award,  label: 'Best Presenter', sublabel: 'ICEEL 2026' },
+];
 
 const About = () => {
-    const stats = [
-        { icon: Code,    label: '3+ Years',        sublabel: 'Coding & Development Experience' },
-        { icon: Rocket,  label: '5+ Projects',     sublabel: 'Academic & Personal Projects' },
-        { icon: Users,   label: 'Detail-Oriented',  sublabel: 'Focused on Quality & Precision' },
-        { icon: Palette, label: 'Creative',          sublabel: 'Graphic Design & Branding' },
-    ];
-
     return (
-        <div className="min-h-screen flex flex-col justify-center py-10 px-8">
-            <div className="max-w-7xl mx-auto w-full">
+        <div className="page flex-1 flex flex-col justify-center">
+            <PageHeader title="About Me" />
 
-                <div className="text-center mb-8">
-                    <h1 className="text-4xl md:text-5xl font-bold text-ocean-primary mb-4">
-                        About Me
-                    </h1>
-                    <div className="w-32 h-1.5 bg-gradient-to-r from-ocean-primary to-ocean-accent mx-auto rounded-full"></div>
+            <div className="grid lg:grid-cols-5 gap-6 mb-6">
+                {/* Profile */}
+                <div className="card lg:col-span-2 p-8 sm:p-10 flex flex-col items-center justify-center text-center enter" style={{ '--i': 2 }}>
+                    <img
+                        src={profilePhoto}
+                        alt="Ashley Igonia"
+                        className="w-40 h-40 sm:w-48 sm:h-48 rounded-full object-cover"
+                        style={{ objectPosition: 'top', border: '3px solid rgba(114, 47, 55, 0.15)', boxShadow: '0 8px 32px rgba(114, 47, 55, 0.12)' }}
+                    />
+                    <h2 className="font-display mt-6" style={{ fontSize: '2.1rem', fontWeight: 700, color: 'var(--ink)', lineHeight: 1.1 }}>
+                        Ashley Igonia
+                    </h2>
+                    <p className="mt-2 font-medium" style={{ color: 'var(--gold-text)', fontSize: '1.05rem' }}>
+                        IT Student & Project Lead
+                    </p>
+                    <p className="mt-1 text-sm" style={{ color: 'var(--ink-muted)' }}>
+                        Cebu Institute of Technology – University
+                    </p>
+                    <a href="/Igonia-Ashley-Resume.pdf" download className="btn btn-outline btn-sm mt-6">
+                        <Download size={15} />
+                        Download CV
+                    </a>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-6 mb-6">
-                    <div className="glass rounded-3xl p-8 flex flex-col items-center justify-center min-h-64 space-y-6"
-                        style={{ boxShadow: '0 8px 48px rgba(114, 47, 55, 0.1)' }}>
-                        <img
-                            src={profilePhoto}
-                            alt="Ashley Igonia"
-                            className="w-48 h-48 mx-auto rounded-full object-cover"
-                            style={{ border: '3px solid rgba(114, 47, 55, 0.15)', boxShadow: '0 8px 32px rgba(114, 47, 55, 0.12)' }}
-                        />
-                        <div className="text-center">
-                            <h2 className="text-3xl font-bold text-ocean-text mb-2">Ashley Igonia</h2>
-                            <p className="text-ocean-secondary font-semibold text-lg">IT Student & Creative Enthusiast</p>
-                        </div>
-                    </div>
-
-                    <div className="glass rounded-3xl p-8 space-y-3"
-                        style={{ boxShadow: '0 8px 48px rgba(114, 47, 55, 0.1)' }}>
-                        <h3 className="text-2xl font-bold text-ocean-primary mb-3">My Journey</h3>
-                        <p className="text-ocean-text/80 leading-relaxed text-base text-justify">
-                            I am a third-year BSIT student with hands-on experience in both technology and creative projects.
-                            Throughout my academic journey, I have developed mobile applications, contributed to game development,
-                            and worked as a full-stack and lead developer on web applications.
-                            In addition to technical development, I have also explored graphic design through academic projects,
-                            creating branding logos, mood boards, and posters that bring ideas to life. These experiences strengthened
-                            my creativity and attention to detail while complementing my technical skills.
+                {/* Story */}
+                <div className="card lg:col-span-3 p-8 sm:p-10 enter" style={{ '--i': 3 }}>
+                    <h3 className="section-title mb-4">My Journey</h3>
+                    <div className="space-y-4" style={{ color: 'var(--ink-muted)', lineHeight: 1.8, maxWidth: '40rem' }}>
+                        <p>
+                            I'm a fourth-year BSIT student at Cebu Institute of Technology – University and a
+                            consistent Dean's Lister. Over the past three years I've built mobile apps, web
+                            platforms, and full-stack systems, but leading teams is where I've found my
+                            strongest work.
                         </p>
-                        <p className="text-ocean-text/80 leading-relaxed text-base text-justify">
-                            I am highly adaptable and eager to take on diverse responsibilities, whether in development, administrative
-                            support, research, content creation, or other tasks. I work diligently with strong attention to detail, ensuring
-                            every project I handle is thoughtfully executed. My goal is to continuously learn, grow, and deliver meaningful
-                            and polished results in any role I take on.
+                        <p>
+                            As project lead of our capstone, AkAI, I led a five-member team in building an
+                            offline Filipino Sign Language conversation assistant for Deaf learners. We
+                            presented our paper at the 10th International Conference on Education and
+                            E-Learning (ICEEL 2026), where it was accepted for the ACM proceedings and I
+                            received the Best Presenter award.
+                        </p>
+                        <p>
+                            I enjoy turning a group's ideas into a clear plan, keeping the work organized and
+                            documented, and seeing it through to a finished product. I'm looking for
+                            opportunities to keep growing as both a developer and a leader.
                         </p>
                     </div>
                 </div>
+            </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    {stats.map((stat, index) => {
-                        const IconComponent = stat.icon;
-                        return (
-                            <div key={index} className="glass rounded-2xl p-5 text-center hover:scale-105 transition-transform duration-300"
-                                style={{ boxShadow: '0 4px 24px rgba(114, 47, 55, 0.08)' }}>
-                                <div className="w-14 h-14 mx-auto mb-3 rounded-full bg-gradient-to-br from-ocean-primary to-ocean-accent flex items-center justify-center">
-                                    <IconComponent size={26} className="text-white" />
+            {/* Highlights */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                {highlights.map((item, index) => {
+                    const Icon = item.icon;
+                    return (
+                        <Reveal key={item.label} index={index}>
+                            <div className="card card-hover h-full p-5 sm:p-6 text-center">
+                                <div className="icon-tile mx-auto mb-4 rounded-full">
+                                    <Icon size={22} />
                                 </div>
-                                <h4 className="text-lg font-bold text-ocean-primary mb-2">{stat.label}</h4>
-                                <p className="text-sm text-ocean-text/70">{stat.sublabel}</p>
+                                <h4 className="font-display" style={{ fontSize: '1.45rem', fontWeight: 700, color: 'var(--burgundy)', lineHeight: 1.15 }}>
+                                    {item.label}
+                                </h4>
+                                <p className="text-sm mt-1" style={{ color: 'var(--ink-muted)' }}>{item.sublabel}</p>
                             </div>
-                        );
-                    })}
-                </div>
-
+                        </Reveal>
+                    );
+                })}
             </div>
         </div>
     );

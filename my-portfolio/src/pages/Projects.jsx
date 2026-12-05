@@ -1,25 +1,28 @@
 import { useState } from 'react';
-import { FaGithub } from 'react-icons/fa';
+import { FaGithub, FaGooglePlay } from 'react-icons/fa';
 import { FaFigma } from 'react-icons/fa6';
 import { createPortal } from 'react-dom';
-import { ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ExternalLink, ChevronLeft, ChevronRight, Award, BookOpen } from 'lucide-react';
 
-import ochLanding from '../assets/och-landing.png';
-import ochSignin from '../assets/och-signin.png';
-import ochDashboard from '../assets/och-dashboard.png';
-import komyouLanding from '../assets/komyou+-landing.png';
-import komyouHome from '../assets/komyou+-home.png';
-import komyouRide from '../assets/komyou+-ride.png';
-import csSignin from '../assets/cs-signin.png';
-import csHome from '../assets/cs-home.png';
+import ochLanding from '../assets/och-landing.webp';
+import ochSignin from '../assets/och-signin.webp';
+import ochDashboard from '../assets/och-dashboard.webp';
+import komyouLanding from '../assets/komyou+-landing.webp';
+import komyouHome from '../assets/komyou+-home.webp';
+import komyouRide from '../assets/komyou+-ride.webp';
+import csSignin from '../assets/cs-signin.webp';
+import csHome from '../assets/cs-home.webp';
 import rlLogin from '../assets/rl-login.jpg';
 import rlHome from '../assets/rl-home.jpg';
 import rlBook from '../assets/rl-book.jpg';
-import ab1 from '../assets/ab1.png';
-import ab2 from '../assets/ab2.png';
-import ab3 from '../assets/ab3.png';
+import ab1 from '../assets/ab1.webp';
+import ab2 from '../assets/ab2.webp';
+import ab3 from '../assets/ab3.webp';
+import akaiFeature from '../assets/akai-feature.webp';
+import PageHeader from '../components/PageHeader';
+import Reveal from '../components/Reveal';
 
-const ImageCarousel = ({ images, title }) => {
+const ImageCarousel = ({ images, title, height = 'h-56', fit = 'object-cover', bg = 'bg-ocean-secondary/20', shade = true }) => {
     const [current, setCurrent] = useState(0);
     const [lightbox, setLightbox] = useState(false);
 
@@ -49,22 +52,22 @@ const ImageCarousel = ({ images, title }) => {
                         </div>
                     )}
                     <img src={images[current]} alt={`${title} screenshot ${current + 1}`}
-                        style={{ maxWidth: '80vw', maxHeight: '85vh', objectFit: 'contain', borderRadius: '12px', boxShadow: '0 0 60px rgba(0,0,0,0.8)' }}
+                        style={{ maxWidth: 'min(92vw, 1200px)', maxHeight: '80vh', objectFit: 'contain', borderRadius: '12px', boxShadow: '0 0 60px rgba(0,0,0,0.8)' }}
                         onClick={(e) => e.stopPropagation()} />
                 </div>,
                 document.getElementById('lightbox-root')
             )}
 
-            <div className="relative h-56 overflow-hidden bg-ocean-secondary/20 group/carousel cursor-pointer" onClick={() => setLightbox(true)}>
-                <img src={images[current]} alt={`${title} screenshot ${current + 1}`} className="w-full h-full object-cover transition-all duration-500" />
+            <div className={`relative ${height} overflow-hidden ${bg} group/carousel cursor-pointer`} onClick={() => setLightbox(true)}>
+                <img src={images[current]} alt={`${title} screenshot ${current + 1}`} className={`w-full h-full ${fit} transition-all duration-500`} />
                 <div className="absolute inset-0 bg-black/0 group-hover/carousel:bg-black/20 transition-all duration-300 flex items-center justify-center">
                     <span className="text-white text-sm font-medium opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 bg-black/50 px-3 py-1 rounded-full">🔍 Click to enlarge</span>
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>
+                {shade && <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>}
                 {images.length > 1 && (
                     <>
-                        <button onClick={prev} className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 hover:bg-black/70"><ChevronLeft size={16} /></button>
-                        <button onClick={next} className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 hover:bg-black/70"><ChevronRight size={16} /></button>
+                        <button onClick={prev} className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center opacity-100 md:opacity-0 md:group-hover/carousel:opacity-100 transition-opacity duration-300 hover:bg-black/70"><ChevronLeft size={16} /></button>
+                        <button onClick={next} className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center opacity-100 md:opacity-0 md:group-hover/carousel:opacity-100 transition-opacity duration-300 hover:bg-black/70"><ChevronRight size={16} /></button>
                         <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5">
                             {images.map((_, i) => (
                                 <button key={i} onClick={(e) => { e.stopPropagation(); setCurrent(i); }}
@@ -78,176 +81,201 @@ const ImageCarousel = ({ images, title }) => {
     );
 };
 
+const featured = {
+    title: 'AkAI',
+    subtitle: 'Offline Filipino Sign Language Conversation Assistant',
+    role: 'Project Lead and Documentation Lead',
+    description: 'An offline Android app that helps Filipino Sign Language users and non-signing hearing people hold a conversation. It recognizes signs through the phone camera and turns speech into text, all without an internet connection. I led our five-member capstone team and wrote the core technical and management documentation.',
+    images: [akaiFeature],
+    categories: ['Mobile Apps'],
+    tags: ['Kotlin', 'Android', 'TensorFlow Lite', 'MediaPipe', 'Vosk'],
+    recognition: [
+        { icon: BookOpen, text: 'ICEEL 2026, accepted for the ACM proceedings' },
+        { icon: Award,    text: 'Best Presenter, ICEEL 2026' },
+    ],
+    github: 'https://github.com/Desiigner101/AkAI-Android',
+    demo: 'https://play.google.com/store/apps/details?id=com.akai',
+    demoLabel: 'Get it on Google Play',
+    demoIcon: 'play',
+};
+
+const projects = [
+    {
+        title: 'OpenCodeHub',
+        role: 'Lead Developer',
+        description: 'A collaborative web platform where students and beginners can share, upload, and manage projects together with team contribution tracking.',
+        images: [ochLanding, ochSignin, ochDashboard],
+        categories: ['Web Apps'],
+        tags: ['Django', 'Python', 'Supabase', 'PostgreSQL'],
+        github: 'https://github.com/aigoniax/CSIT327-G8-OPENCODEHUB.git',
+        demo: 'https://csit327-g8-opencodehub-mciy.onrender.com/',
+        demoLabel: 'Live demo',
+        demoIcon: 'link',
+    },
+    {
+        title: 'AgriBridge',
+        role: 'Sole Developer',
+        description: 'A web and mobile marketplace that connects local farmers in Cebu directly to fresh produce buyers, cutting out middlemen, reducing food waste, and enabling cash-on-pickup orders with built-in chat.',
+        images: [ab1, ab2, ab3],
+        categories: ['Web Apps', 'Mobile Apps'],
+        tags: ['React', 'Kotlin', 'Spring Boot', 'PostgreSQL'],
+        github: null,
+        demo: 'https://agribridge-frontend.onrender.com',
+        demoLabel: 'Live demo',
+        demoIcon: 'link',
+    },
+    {
+        title: 'ReadLog',
+        description: 'A mobile book management app for tracking your reading: add, remove, and search books, set reading statuses, write notes and reviews, and discover free books online.',
+        images: [rlLogin, rlHome, rlBook],
+        categories: ['Mobile Apps'],
+        tags: ['Kotlin', 'Android'],
+        github: 'https://github.com/aigoniax/ReadLog',
+        demo: null,
+    },
+    {
+        title: 'KomYOU+',
+        description: 'A commute app prototype designed in Figma that helps users track rides, check live traffic, and find the fastest way around the city.',
+        images: [komyouLanding, komyouHome, komyouRide],
+        categories: ['Figma'],
+        tags: ['Figma', 'UI/UX', 'Prototyping'],
+        github: null,
+        demo: 'https://www.figma.com/proto/BPKVsmNscu7llQANLIJ876/Komyou-?node-id=2096-779&p=f&t=GhLEj345chsFzAR1-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2094%3A478',
+        demoLabel: 'View prototype',
+        demoIcon: 'figma',
+    },
+    {
+        title: 'Cuppa Sweets',
+        description: 'A mobile ordering app prototype designed in Figma for a coffee and dessert shop, with a clean menu, categories, and a smooth ordering flow.',
+        images: [csSignin, csHome],
+        categories: ['Figma'],
+        tags: ['Figma', 'UI/UX', 'Prototyping'],
+        github: null,
+        demo: 'https://www.figma.com/proto/Aif2VmUxsgOaqz8bLZ4jNM/Cuppa-Sweets?node-id=63-93&p=f&t=QPTa1DGlwCs3aMM8-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1',
+        demoLabel: 'View prototype',
+        demoIcon: 'figma',
+    },
+    // EquiTrack is hidden until it has a description and screenshots. Add it back here when it's ready.
+];
+
+const categories = ['All Projects', 'Web Apps', 'Mobile Apps', 'Figma'];
+
+const ProjectLinks = ({ project }) => (
+    <div className="flex gap-3 flex-wrap">
+        {project.github && (
+            <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
+                <FaGithub size={16} />
+                Code
+            </a>
+        )}
+        {project.demo && (
+            <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
+                    {project.demoIcon === 'figma' ? <FaFigma size={16} />
+                        : project.demoIcon === 'play' ? <FaGooglePlay size={15} />
+                        : <ExternalLink size={16} />}
+                {project.demoLabel}
+            </a>
+        )}
+    </div>
+);
+
 const Projects = () => {
     const [filter, setFilter] = useState('All Projects');
-    const [hoveredCard, setHoveredCard] = useState(null);
 
-    const categories = ['All Projects', 'Web Apps', 'Mobile Apps', 'Figma'];
-
-    const projects = [
-        {
-            title: 'OpenCodeHub',
-            description: 'A collaborative web platform where students and beginners can share, upload, and manage projects together with team contribution tracking.',
-            images: [ochLanding, ochSignin, ochDashboard],
-            category: 'Web Apps',
-            tags: ['Django', 'Python', 'HTML'],
-            github: 'https://github.com/aigoniax/CSIT327-G8-OPENCODEHUB.git',
-            demo: 'https://csit327-g8-opencodehub-mciy.onrender.com/',
-            demoLabel: 'Live Demo',
-            demoIcon: 'link'
-        },
-        {
-            title: 'KomYOU+',
-            description: 'A Figma-designed commute app prototype that helps users track rides, check live traffic, and find the fastest way to move around the city.',
-            images: [komyouLanding, komyouHome, komyouRide],
-            category: 'Figma',
-            tags: ['Figma', 'UI/UX', 'Prototyping'],
-            github: null,
-            demo: 'https://www.figma.com/proto/BPKVsmNscu7llQANLIJ876/Komyou-?node-id=2096-779&p=f&t=GhLEj345chsFzAR1-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2094%3A478',
-            demoLabel: 'View Prototype',
-            demoIcon: 'figma'
-        },
-        {
-            title: 'Cuppa Sweets',
-            description: 'A Figma-designed mobile ordering app prototype for a coffee and dessert shop featuring a clean menu, categories, and smooth ordering experience.',
-            images: [csSignin, csHome],
-            category: 'Figma',
-            tags: ['Figma', 'UI/UX', 'Prototyping'],
-            github: null,
-            demo: 'https://www.figma.com/proto/Aif2VmUxsgOaqz8bLZ4jNM/Cuppa-Sweets?node-id=63-93&p=f&t=QPTa1DGlwCs3aMM8-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1',
-            demoLabel: 'View Prototype',
-            demoIcon: 'figma'
-        },
-        {
-            title: 'ReadLog',
-            description: 'A mobile book management app that lets users track their reading journey — add, remove, and search books, set reading statuses, write notes and reviews, and discover free books online, all in one place.',
-            images: [rlLogin, rlHome, rlBook],
-            category: 'Mobile Apps',
-            tags: ['Kotlin'],
-            github: 'https://github.com/aigoniax/ReadLog',
-            demo: null,
-        },
-        {
-            title: 'EquiTrack',
-            description: 'Coming soon.',
-            images: ['https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80'],
-            category: 'Web Apps',
-            tags: ['Web App', 'Mobile App'],
-            github: null,
-            demo: null,
-        },
-        {
-            title: 'AgriBridge',
-            description: 'A web and mobile marketplace that connects local farmers in Cebu directly to fresh produce buyers — eliminating middlemen, reducing food waste, and enabling cash-on-pickup orders with built-in chat.',
-            images: [ab1, ab2, ab3],
-            category: 'Web Apps',
-            tags: ['React', 'Django', 'Mobile App'],
-            github: null,
-            demo: 'https://agribridge-frontend.onrender.com',
-            demoLabel: 'Live Demo',
-            demoIcon: 'link'
-        },
-    ];
-
-    const filteredProjects = filter === 'All Projects'
-        ? projects
-        : projects.filter(project => project.category === filter);
-
-    const getCardStyle = (id) => ({
-        border: '1px solid rgba(114, 47, 55, 0.12)',
-        borderLeft: hoveredCard === id ? '4px solid #722F37' : '4px solid transparent',
-        boxShadow: hoveredCard === id
-            ? '0 12px 36px rgba(114, 47, 55, 0.14), 0 4px 16px rgba(114, 47, 55, 0.08)'
-            : '0 2px 12px rgba(114, 47, 55, 0.06)',
-        transform: hoveredCard === id ? 'translateY(-4px)' : 'translateY(0)',
-        transition: 'all 0.3s ease',
-    });
+    const matches = (project) => filter === 'All Projects' || project.categories.includes(filter);
+    const filteredProjects = projects.filter(matches);
+    const showFeatured = matches(featured);
 
     return (
-        <div className="min-h-screen py-20 px-4">
-        <div className="max-w-7xl mx-auto">
+        <div className="page">
+            <PageHeader
+                title="Featured Projects"
+                subtitle="Work I've built and led across web, mobile, and design"
+            />
 
-            <div className="text-center mb-16">
-                <h1 className="text-4xl md:text-5xl font-bold text-ocean-primary mb-4">Featured Projects</h1>
-                <div className="w-24 h-1 bg-gradient-to-r from-ocean-primary to-ocean-accent mx-auto rounded-full mb-6"></div>
-                <p className="text-lg text-ocean-text/70 max-w-2xl mx-auto">Explore some of my work across web, mobile, and design</p>
+            <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 sm:mb-12 enter" style={{ '--i': 3 }} role="group" aria-label="Filter projects">
+                {categories.map((category) => {
+                    const active = filter === category;
+                    return (
+                        <button
+                            key={category}
+                            onClick={() => setFilter(category)}
+                            aria-pressed={active}
+                            className={`btn btn-sm ${active ? 'btn-primary' : 'btn-secondary'}`}
+                        >
+                            {category}
+                        </button>
+                    );
+                })}
             </div>
 
-            <div className="flex flex-wrap justify-center gap-4 mb-12">
-            {categories.map((category) => (
-                <button key={category} onClick={() => setFilter(category)}
-                className={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${
-                    filter === category ? 'text-white shadow-lg scale-105' : 'glass-dark text-ocean-text'
-                }`}
-                style={filter === category
-                    ? { background: 'linear-gradient(135deg, #722F37, #9B3A44)' }
-                    : { border: '1px solid rgba(114, 47, 55, 0.15)' }
-                }>
-                {category}
-                </button>
-            ))}
-            </div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredProjects.map((project, index) => {
-                const id = `project-${index}`;
-                const isHovered = hoveredCard === id;
-                return (
-                <div
-                    key={index}
-                    className="glass rounded-2xl overflow-hidden"
-                    style={getCardStyle(id)}
-                    onMouseEnter={() => setHoveredCard(id)}
-                    onMouseLeave={() => setHoveredCard(null)}
-                >
-                    <ImageCarousel images={project.images} title={project.title} />
-                    <div className="p-6 space-y-4">
-                        {/* Title with champagne underline on hover */}
-                        <div>
-                            <h3 className="text-xl font-bold text-ocean-primary inline-block">
-                                {project.title}
-                            </h3>
-                            <div style={{
-                                height: '2px',
-                                width: isHovered ? '100%' : '0%',
-                                background: 'linear-gradient(to right, #C9A96E, transparent)',
-                                borderRadius: '999px',
-                                transition: 'width 0.4s ease',
-                                marginTop: '2px',
-                            }} />
-                        </div>
-                        <p className="text-ocean-text/70 text-sm leading-relaxed">{project.description}</p>
+            {/* Featured: AkAI */}
+            {showFeatured && (
+                <article className="card overflow-hidden grid lg:grid-cols-12 mb-6 sm:mb-8 enter" style={{ '--i': 4 }}>
+                    <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r" style={{ borderColor: 'var(--burgundy-line)' }}>
+                        <ImageCarousel
+                            images={featured.images}
+                            title={featured.title}
+                            height="h-48 sm:h-64 lg:h-full lg:min-h-[340px]"
+                            fit="object-contain"
+                            bg="bg-white"
+                            shade={false}
+                        />
+                    </div>
+                    <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col gap-4">
                         <div className="flex flex-wrap gap-2">
-                        {project.tags.map((tag, tagIndex) => (
-                            <span key={tagIndex} className="px-3 py-1 glass-dark text-xs text-ocean-text rounded-lg">{tag}</span>
-                        ))}
+                            {featured.recognition.map((item) => {
+                                const Icon = item.icon;
+                                return (
+                                    <span key={item.text} className="tag-gold">
+                                        <Icon size={14} />
+                                        {item.text}
+                                    </span>
+                                );
+                            })}
                         </div>
-                        <div className="flex gap-3 pt-2 flex-wrap">
-                            {project.github && (
-                                <button onClick={() => window.open(project.github, '_blank')}
-                                    className="flex items-center gap-2 px-4 py-2 glass-dark text-ocean-text hover:bg-ocean-primary hover:text-white rounded-lg transition-all duration-300">
-                                    <FaGithub size={16} /><span className="text-sm font-medium">Code</span>
-                                </button>
-                            )}
-                            {project.demo && (
-                                <button onClick={() => window.open(project.demo, '_blank')}
-                                    className="flex items-center gap-2 px-4 py-2 text-white hover:opacity-90 rounded-lg transition-all duration-300"
-                                    style={{ background: 'linear-gradient(135deg, #722F37, #9B3A44)' }}>
-                                    {project.demoIcon === 'figma' ? <FaFigma size={16} /> : <ExternalLink size={16} />}
-                                    <span className="text-sm font-medium">{project.demoLabel}</span>
-                                </button>
-                            )}
-                            {!project.github && !project.demo && (
-                                <span className="text-ocean-text/40 text-sm italic">Coming soon</span>
-                            )}
+                        <div>
+                            <h2 className="font-display" style={{ fontSize: 'clamp(2rem, 3vw, 2.6rem)', fontWeight: 700, color: 'var(--burgundy)', lineHeight: 1.05 }}>
+                                {featured.title}
+                            </h2>
+                            <p className="font-medium mt-1" style={{ color: 'var(--ink)' }}>{featured.subtitle}</p>
+                            <p className="text-sm mt-1" style={{ color: 'var(--gold-text)' }}>{featured.role}</p>
+                        </div>
+                        <p style={{ color: 'var(--ink-muted)', lineHeight: 1.75, maxWidth: '42rem' }}>{featured.description}</p>
+                        <div className="flex flex-wrap gap-2">
+                            {featured.tags.map((tag) => <span key={tag} className="tag">{tag}</span>)}
+                        </div>
+                        <div className="pt-1">
+                            <ProjectLinks project={featured} />
                         </div>
                     </div>
-                </div>
-                );
-            })}
-            </div>
+                </article>
+            )}
 
-        </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                {filteredProjects.map((project, index) => (
+                    <Reveal key={project.title} index={index % 3}>
+                        <article className="card card-hover overflow-hidden h-full flex flex-col">
+                            <ImageCarousel images={project.images} title={project.title} />
+                            <div className="p-6 flex flex-col gap-3 flex-1">
+                                <div>
+                                    <h3 className="card-title">{project.title}</h3>
+                                    {project.role && (
+                                        <p className="text-sm mt-0.5" style={{ color: 'var(--gold-text)' }}>{project.role}</p>
+                                    )}
+                                </div>
+                                <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-muted)' }}>{project.description}</p>
+                                <div className="flex flex-wrap gap-2">
+                                    {project.tags.map((tag) => <span key={tag} className="tag text-xs">{tag}</span>)}
+                                </div>
+                                <div className="mt-auto pt-2">
+                                    <ProjectLinks project={project} />
+                                </div>
+                            </div>
+                        </article>
+                    </Reveal>
+                ))}
+            </div>
         </div>
     );
 };

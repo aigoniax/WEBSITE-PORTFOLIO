@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Send, Instagram } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Instagram, Linkedin } from 'lucide-react';
+import PageHeader from '../components/PageHeader';
 import emailjs from '@emailjs/browser';
 
 const Contact = () => {
@@ -40,122 +41,109 @@ const Contact = () => {
     const contactInfo = [
         { icon: Mail,      title: 'Email',     value: 'i.ashley0330@gmail.com',  link: 'https://mail.google.com/mail/?view=cm&to=i.ashley0330@gmail.com' },
         { icon: Phone,     title: 'Phone',     value: '+63 926 154 0612',         link: 'tel:+639261540612' },
+        { icon: Linkedin,  title: 'LinkedIn',  value: 'Ashley Igonia',            link: 'https://www.linkedin.com/in/ashley-igonia-418b6344b' },
         { icon: Instagram, title: 'Instagram', value: '@carrydashes',             link: 'https://instagram.com/carrydashes' },
         { icon: MapPin,    title: 'Location',  value: 'Cebu, Philippines',        link: null },
     ];
 
+    const fields = [
+        { id: 'name',    label: 'Name',    type: 'text',  placeholder: 'Your name' },
+        { id: 'email',   label: 'Email',   type: 'email', placeholder: 'your.email@example.com' },
+        { id: 'subject', label: 'Subject', type: 'text',  placeholder: "What's this about?" },
+    ];
+
     return (
-        <div className="min-h-screen flex flex-col justify-center py-10 px-8">
-            <div className="max-w-6xl mx-auto w-full">
+        <div className="page flex-1 flex flex-col justify-center">
+            <PageHeader
+                title="Get In Touch"
+                subtitle="Have an opportunity, a project, or a question? Send me a message and I'll get back to you."
+            />
 
-                <div className="text-center mb-10">
-                    <h1 className="text-4xl md:text-5xl font-bold text-ocean-primary mb-4">
-                        Get In Touch
-                    </h1>
-                    <div className="w-24 h-1.5 bg-gradient-to-r from-ocean-primary to-ocean-accent mx-auto rounded-full mb-4"></div>
-                    <p className="text-base text-ocean-text/70 max-w-2xl mx-auto">
-                        Have a project in mind? Let's work together to bring your ideas to life
-                    </p>
+            <div className="grid lg:grid-cols-2 gap-6 sm:gap-8">
+
+                <div className="card p-6 sm:p-8 enter" style={{ '--i': 3 }}>
+                    <h2 className="section-title mb-6">Send Me a Message</h2>
+
+                    <form onSubmit={handleSubmit} className="space-y-5">
+                        {fields.map((f) => (
+                            <div key={f.id}>
+                                <label htmlFor={f.id} className="block font-medium mb-2">{f.label}</label>
+                                <input
+                                    type={f.type} id={f.id} name={f.id}
+                                    value={formData[f.id]} onChange={handleChange}
+                                    required placeholder={f.placeholder}
+                                    className="field"
+                                />
+                            </div>
+                        ))}
+                        <div>
+                            <label htmlFor="message" className="block font-medium mb-2">Message</label>
+                            <textarea
+                                id="message" name="message"
+                                value={formData.message} onChange={handleChange}
+                                required rows="5"
+                                placeholder="Write your message here"
+                                className="field resize-none"
+                            ></textarea>
+                        </div>
+                        <button
+                            type="submit"
+                            disabled={status === 'sending'}
+                            className="btn btn-primary w-full disabled:opacity-60 disabled:cursor-not-allowed"
+                        >
+                            {status === 'sending' ? 'Sending…' :
+                                status === 'success' ? 'Message sent' :
+                                status === 'error'   ? "Couldn't send. Try again or email me directly." :
+                                <><Send size={18} /><span>Send message</span></>}
+                        </button>
+                        <p className="sr-only" role="status" aria-live="polite">
+                            {status === 'success' ? 'Message sent' : status === 'error' ? 'Message failed to send' : ''}
+                        </p>
+                    </form>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-8">
-
-                    <div className="glass rounded-2xl p-8" style={{ boxShadow: '0 8px 48px rgba(114, 47, 55, 0.1)' }}>
-                        <h2 className="text-2xl font-bold text-ocean-primary mb-6">Send Me a Message</h2>
-
-                        <form onSubmit={handleSubmit} className="space-y-5">
-                            <div>
-                                <label htmlFor="name" className="block text-ocean-text font-medium mb-2">Name</label>
-                                <input
-                                    type="text" id="name" name="name"
-                                    value={formData.name} onChange={handleChange}
-                                    required placeholder="Your Name"
-                                    className="w-full px-4 py-3 glass-dark rounded-xl text-ocean-text placeholder-ocean-text/50 focus:outline-none focus:ring-2 focus:ring-ocean-primary transition-all"
-                                />
-                            </div>
-                            <div>
-                                <label htmlFor="email" className="block text-ocean-text font-medium mb-2">Email</label>
-                                <input
-                                    type="email" id="email" name="email"
-                                    value={formData.email} onChange={handleChange}
-                                    required placeholder="your.email@example.com"
-                                    className="w-full px-4 py-3 glass-dark rounded-xl text-ocean-text placeholder-ocean-text/50 focus:outline-none focus:ring-2 focus:ring-ocean-primary transition-all"
-                                />
-                            </div>
-                            <div>
-                                <label htmlFor="subject" className="block text-ocean-text font-medium mb-2">Subject</label>
-                                <input
-                                    type="text" id="subject" name="subject"
-                                    value={formData.subject} onChange={handleChange}
-                                    required placeholder="Project Inquiry"
-                                    className="w-full px-4 py-3 glass-dark rounded-xl text-ocean-text placeholder-ocean-text/50 focus:outline-none focus:ring-2 focus:ring-ocean-primary transition-all"
-                                />
-                            </div>
-                            <div>
-                                <label htmlFor="message" className="block text-ocean-text font-medium mb-2">Message</label>
-                                <textarea
-                                    id="message" name="message"
-                                    value={formData.message} onChange={handleChange}
-                                    required rows="5"
-                                    placeholder="Tell me about your project..."
-                                    className="w-full px-4 py-3 glass-dark rounded-xl text-ocean-text placeholder-ocean-text/50 focus:outline-none focus:ring-2 focus:ring-ocean-primary transition-all resize-none"
-                                ></textarea>
-                            </div>
-                            <button
-                                type="submit"
-                                disabled={status === 'sending'}
-                                className="w-full px-6 py-4 text-white rounded-xl font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-                                style={{ background: 'linear-gradient(135deg, #722F37, #9B3A44)' }}
-                            >
-                                {status === 'sending' ? 'Sending...' :
-                                 status === 'success' ? '✓ Message Sent!' :
-                                 status === 'error'   ? '✗ Failed. Try Again.' :
-                                 <><Send size={18} /><span>Send Message</span></>}
-                            </button>
-                        </form>
-                    </div>
-
-                    <div className="space-y-6">
-                        <div className="glass rounded-2xl p-8" style={{ boxShadow: '0 8px 48px rgba(114, 47, 55, 0.1)' }}>
-                            <h2 className="text-2xl font-bold text-ocean-primary mb-2">Contact Information</h2>
-                            <p className="text-ocean-text/70 mb-6 leading-relaxed">
-                                Feel free to reach out through any of these channels.
-                            </p>
-                            <div className="space-y-5">
-                                {contactInfo.map((info, index) => {
-                                    const IconComponent = info.icon;
-                                    return (
-                                        <div key={index} className="flex items-center gap-4">
-                                            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-ocean-primary to-ocean-accent flex items-center justify-center flex-shrink-0">
-                                                <IconComponent size={22} className="text-white" />
-                                            </div>
-                                            <div>
-                                                <h3 className="font-semibold text-ocean-text mb-0.5">{info.title}</h3>
-                                                {info.link ? (
-                                                    <a href={info.link} target="_blank" rel="noopener noreferrer"
-                                                        className="text-ocean-primary hover:text-ocean-accent transition-colors">
-                                                        {info.value}
-                                                    </a>
-                                                ) : (
-                                                    <p className="text-ocean-text/70">{info.value}</p>
-                                                )}
-                                            </div>
+                <div className="flex flex-col gap-6 sm:gap-8">
+                    <div className="card p-6 sm:p-8 enter" style={{ '--i': 4 }}>
+                        <h2 className="section-title mb-2">Contact Information</h2>
+                        <p className="mb-6" style={{ color: 'var(--ink-muted)' }}>
+                            Reach me through any of these channels.
+                        </p>
+                        <ul className="space-y-5">
+                            {contactInfo.map((info) => {
+                                const Icon = info.icon;
+                                return (
+                                    <li key={info.title} className="flex items-center gap-4">
+                                        <div className="icon-tile"><Icon size={21} /></div>
+                                        <div className="min-w-0">
+                                            <h3 className="font-sans font-medium text-base" style={{ color: 'var(--ink)' }}>{info.title}</h3>
+                                            {info.link ? (
+                                                <a href={info.link} target="_blank" rel="noopener noreferrer"
+                                                    className="break-words transition-colors hover:underline"
+                                                    style={{ color: 'var(--burgundy)' }}>
+                                                    {info.value}
+                                                </a>
+                                            ) : (
+                                                <p style={{ color: 'var(--ink-muted)' }}>{info.value}</p>
+                                            )}
                                         </div>
-                                    );
-                                })}
-                            </div>
-                        </div>
-
-                        <div className="glass rounded-2xl p-8 text-center" style={{ boxShadow: '0 8px 48px rgba(114, 47, 55, 0.1)' }}>
-                            <h3 className="text-xl font-bold text-ocean-primary mb-3">Let's Build Something Great</h3>
-                            <p className="text-ocean-text/70 mb-5">I'm currently available for freelance projects</p>
-                            <div className="inline-block px-6 py-2.5 bg-gradient-to-r from-green-400 to-emerald-500 text-white rounded-full font-semibold">
-                                Available for Work
-                            </div>
-                        </div>
+                                    </li>
+                                );
+                            })}
+                        </ul>
                     </div>
 
+                    <div className="card p-6 sm:p-8 text-center flex-1 flex flex-col items-center justify-center enter" style={{ '--i': 5 }}>
+                        <span className="tag-gold mb-4" style={{ color: '#166534', background: 'rgba(34,197,94,0.08)', borderColor: 'rgba(34,197,94,0.3)' }}>
+                            <span className="status-dot" />
+                            Available for work
+                        </span>
+                        <h3 className="section-title mb-2">Let's Work Together</h3>
+                        <p style={{ color: 'var(--ink-muted)', maxWidth: '26rem' }}>
+                            I'm open to internships, entry-level roles, and project collaborations.
+                        </p>
+                    </div>
                 </div>
+
             </div>
         </div>
     );
