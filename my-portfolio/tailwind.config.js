@@ -13,10 +13,12 @@ export default {
           secondary: '#C9A96E',
           text: '#1C1414',
           accent: '#9B3A44',
+          gold: '#A8803F',
         }
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
+        sans: ['Jost', 'Segoe UI', 'sans-serif'],
+        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
       },
     },
   },
