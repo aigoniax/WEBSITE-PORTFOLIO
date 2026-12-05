@@ -15,7 +15,7 @@ const ringInner = {
 };
 
 const badgeBase = {
-    background: 'white',
+    background: 'var(--surface-raised)',
     borderRadius: '999px',
     display: 'flex',
     alignItems: 'center',
@@ -72,8 +72,8 @@ const Home = () => {
                                 <div className="float" style={{
                                     ...badgeBase,
                                     border: '1px solid rgba(114, 47, 55, 0.2)',
-                                    boxShadow: '0 4px 20px rgba(114, 47, 55, 0.14)',
-                                    color: '#722F37',
+                                    boxShadow: '0 4px 20px var(--rail-shadow)',
+                                    color: 'var(--accent)',
                                 }}>
                                     <span className="status-dot" />
                                     Available for work
@@ -86,7 +86,7 @@ const Home = () => {
                                     animationDelay: '-2.5s',
                                     border: '1px solid rgba(201, 169, 110, 0.4)',
                                     boxShadow: '0 4px 20px rgba(201, 169, 110, 0.22)',
-                                    color: '#8A6420',
+                                    color: 'var(--location-text)',
                                 }}>
                                     <MapPin size={14} />
                                     Based in Cebu
@@ -105,7 +105,7 @@ const Home = () => {
                             fontWeight: 700,
                             fontSize: 'clamp(3.1rem, 5.2vw + 0.6rem, 5.25rem)',
                             lineHeight: 1.0,
-                            color: '#722F37',
+                            color: 'var(--accent)',
                             textWrap: 'balance',
                         }}>
                             Ashley Igonia

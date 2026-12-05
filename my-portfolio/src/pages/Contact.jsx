@@ -119,7 +119,7 @@ const Contact = () => {
                                             {info.link ? (
                                                 <a href={info.link} target="_blank" rel="noopener noreferrer"
                                                     className="break-words transition-colors hover:underline"
-                                                    style={{ color: 'var(--burgundy)' }}>
+                                                    style={{ color: 'var(--accent)' }}>
                                                     {info.value}
                                                 </a>
                                             ) : (
@@ -133,7 +133,7 @@ const Contact = () => {
                     </div>
 
                     <div className="card p-6 sm:p-8 text-center flex-1 flex flex-col items-center justify-center enter" style={{ '--i': 5 }}>
-                        <span className="tag-gold mb-4" style={{ color: '#166534', background: 'rgba(34,197,94,0.08)', borderColor: 'rgba(34,197,94,0.3)' }}>
+                        <span className="tag-gold mb-4" style={{ color: 'var(--green-text)', background: 'rgba(34,197,94,0.08)', borderColor: 'rgba(34,197,94,0.3)' }}>
                             <span className="status-dot" />
                             Available for work
                         </span>

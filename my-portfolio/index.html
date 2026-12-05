@@ -7,6 +7,12 @@
     <meta name="description" content="Ashley Igonia — IT student and project lead from Cebu, Philippines. Projects, skills, and contact." />
     <meta name="theme-color" content="#722F37" />
     <title>Ashley Igonia | Portfolio</title>
+    <script>
+      // Apply the saved theme before the page paints, so dark mode never flashes white.
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch (e) { /* storage unavailable: stay light */ }
+    </script>
   </head>
   <body>
     <div id="root"></div>

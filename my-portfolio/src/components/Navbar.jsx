@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Home, User, Wrench, FolderOpen, Mail, ChevronRight } from 'lucide-react';
 import Logo from './Logo';
+import ThemeToggle from './ThemeToggle';
 
 const navLinks = [
     { name: 'Home',     path: '/',         icon: Home },
@@ -21,12 +22,11 @@ const Navbar = () => {
             {/* Desktop and tablet: left rail */}
             <nav
                 aria-label="Main"
-                className="hidden md:flex fixed left-0 top-0 h-full z-50 flex-col items-center py-8 gap-2"
+                className="rail hidden md:flex fixed left-0 top-0 h-full z-50 flex-col items-center py-8 gap-2"
                 style={{
                     width: 'var(--nav-w)',
-                    background: 'rgba(255,255,255,0.98)',
-                    borderRight: '1px solid rgba(114, 47, 55, 0.1)',
-                    boxShadow: '4px 0 24px rgba(114, 47, 55, 0.08)',
+                    borderRight: '1px solid var(--burgundy-line)',
+                    boxShadow: '4px 0 24px var(--rail-shadow)',
                 }}
             >
                 <Link to="/" className="mb-8" aria-label="Home">
@@ -52,9 +52,9 @@ const Navbar = () => {
                                     onBlur={() => setHovered(null)}
                                     className="flex items-center justify-center w-12 h-12 rounded-xl transition-all duration-300"
                                     style={{
-                                        color: lit ? '#722F37' : '#1C1414',
-                                        background: active ? 'rgba(114, 47, 55, 0.08)' : hovered === link.path ? 'rgba(114, 47, 55, 0.05)' : 'transparent',
-                                        borderLeft: active ? '3px solid #722F37' : '3px solid transparent',
+                                        color: lit ? 'var(--accent)' : 'var(--ink)',
+                                        background: active ? 'var(--burgundy-line)' : hovered === link.path ? 'var(--burgundy-soft)' : 'transparent',
+                                        borderLeft: active ? '3px solid var(--accent)' : '3px solid transparent',
                                     }}
                                 >
                                     <Icon size={20} />
@@ -74,19 +74,19 @@ const Navbar = () => {
                     })}
                 </div>
 
+                <ThemeToggle />
                 <div className="w-8 h-px mt-4" style={{ background: 'linear-gradient(to right, transparent, #C9A96E, transparent)' }} />
             </nav>
 
             {/* Phones: bottom tab bar */}
             <nav
                 aria-label="Main"
-                className="md:hidden fixed bottom-0 left-0 right-0 z-50"
+                className="rail md:hidden fixed bottom-0 left-0 right-0 z-50"
                 style={{
-                    background: 'rgba(255,255,255,0.96)',
                     backdropFilter: 'blur(14px)',
                     WebkitBackdropFilter: 'blur(14px)',
-                    borderTop: '1px solid rgba(114, 47, 55, 0.12)',
-                    boxShadow: '0 -6px 24px rgba(114, 47, 55, 0.08)',
+                    borderTop: '1px solid var(--burgundy-line)',
+                    boxShadow: '0 -6px 24px var(--rail-shadow)',
                     paddingBottom: 'env(safe-area-inset-bottom)',
                 }}
             >
@@ -100,11 +100,11 @@ const Navbar = () => {
                                     to={link.path}
                                     aria-current={active ? 'page' : undefined}
                                     className="relative h-full flex flex-col items-center justify-center gap-1 transition-colors duration-300"
-                                    style={{ color: active ? '#722F37' : 'rgba(28,20,20,0.55)' }}
+                                    style={{ color: active ? 'var(--accent)' : 'var(--ink-muted)' }}
                                 >
                                     <span
                                         className="absolute top-0 h-0.5 rounded-full transition-all duration-300"
-                                        style={{ width: active ? '28px' : '0px', background: '#722F37' }}
+                                        style={{ width: active ? '28px' : '0px', background: 'var(--accent)' }}
                                     />
                                     <Icon size={20} strokeWidth={active ? 2.25 : 1.75} />
                                     <span className="text-[11px] font-medium leading-none">{link.name}</span>
