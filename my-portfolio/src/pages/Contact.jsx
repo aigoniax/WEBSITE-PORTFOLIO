@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Send, Instagram, Linkedin } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Linkedin } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import emailjs from '@emailjs/browser';
 
@@ -42,7 +42,6 @@ const Contact = () => {
         { icon: Mail,      title: 'Email',     value: 'i.ashley0330@gmail.com',  link: 'https://mail.google.com/mail/?view=cm&to=i.ashley0330@gmail.com' },
         { icon: Phone,     title: 'Phone',     value: '+63 926 154 0612',         link: 'tel:+639261540612' },
         { icon: Linkedin,  title: 'LinkedIn',  value: 'Ashley Igonia',            link: 'https://www.linkedin.com/in/ashley-igonia-418b6344b' },
-        { icon: Instagram, title: 'Instagram', value: '@carrydashes',             link: 'https://instagram.com/carrydashes' },
         { icon: MapPin,    title: 'Location',  value: 'Cebu, Philippines',        link: null },
     ];
 
@@ -53,21 +52,22 @@ const Contact = () => {
     ];
 
     return (
-        <div className="page flex-1 flex flex-col justify-center">
+        <div className="page contact-page lg:py-8 flex-1 flex flex-col justify-center">
             <PageHeader
+                compact
                 title="Get In Touch"
-                subtitle="Have an opportunity, a project, or a question? Send me a message and I'll get back to you."
+                subtitle="Have an opportunity, a project, or a question? Send me a message."
             />
 
             <div className="grid lg:grid-cols-2 gap-6 sm:gap-8">
 
                 <div className="card p-6 sm:p-8 enter" style={{ '--i': 3 }}>
-                    <h2 className="section-title mb-6">Send Me a Message</h2>
+                    <h2 className="section-title mb-5">Send Me a Message</h2>
 
-                    <form onSubmit={handleSubmit} className="space-y-5">
+                    <form onSubmit={handleSubmit} className="space-y-4">
                         {fields.map((f) => (
                             <div key={f.id}>
-                                <label htmlFor={f.id} className="block font-medium mb-2">{f.label}</label>
+                                <label htmlFor={f.id} className="block font-medium mb-1.5">{f.label}</label>
                                 <input
                                     type={f.type} id={f.id} name={f.id}
                                     value={formData[f.id]} onChange={handleChange}
@@ -77,11 +77,11 @@ const Contact = () => {
                             </div>
                         ))}
                         <div>
-                            <label htmlFor="message" className="block font-medium mb-2">Message</label>
+                            <label htmlFor="message" className="block font-medium mb-1.5">Message</label>
                             <textarea
                                 id="message" name="message"
                                 value={formData.message} onChange={handleChange}
-                                required rows="5"
+                                required rows="4"
                                 placeholder="Write your message here"
                                 className="field resize-none"
                             ></textarea>
@@ -108,7 +108,7 @@ const Contact = () => {
                         <p className="mb-6" style={{ color: 'var(--ink-muted)' }}>
                             Reach me through any of these channels.
                         </p>
-                        <ul className="space-y-5">
+                        <ul className="space-y-4">
                             {contactInfo.map((info) => {
                                 const Icon = info.icon;
                                 return (
