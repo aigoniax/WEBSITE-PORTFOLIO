@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { FaGithub, FaGooglePlay } from 'react-icons/fa';
 import { FaFigma } from 'react-icons/fa6';
 import { createPortal } from 'react-dom';
-import { ExternalLink, ChevronLeft, ChevronRight, Award, BookOpen } from 'lucide-react';
+import { ExternalLink, ChevronLeft, ChevronRight, Award, BookOpen, Maximize2 } from 'lucide-react';
 
 import ochLanding from '../assets/och-landing.webp';
 import ochSignin from '../assets/och-signin.webp';
@@ -21,6 +21,8 @@ import ab3 from '../assets/ab3.webp';
 import akaiFeature from '../assets/akai-feature.webp';
 import PageHeader from '../components/PageHeader';
 import Reveal from '../components/Reveal';
+import TechTag from '../components/TechTag';
+import CaseStudy from '../components/CaseStudy';
 
 const ImageCarousel = ({ images, title, height = 'h-56', fit = 'object-cover', bg = 'bg-ocean-secondary/20', shade = true }) => {
     const [current, setCurrent] = useState(0);
@@ -59,11 +61,18 @@ const ImageCarousel = ({ images, title, height = 'h-56', fit = 'object-cover', b
             )}
 
             <div className={`relative ${height} overflow-hidden ${bg} group/carousel cursor-pointer`} onClick={() => setLightbox(true)}>
-                <img src={images[current]} alt={`${title} screenshot ${current + 1}`} className={`w-full h-full ${fit} transition-all duration-500`} />
-                <div className="absolute inset-0 bg-black/0 group-hover/carousel:bg-black/20 transition-all duration-300 flex items-center justify-center">
-                    <span className="text-white text-sm font-medium opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 bg-black/50 px-3 py-1 rounded-full">🔍 Click to enlarge</span>
-                </div>
+                <img src={images[current]} alt={`${title} screenshot ${current + 1}`} className={`w-full h-full ${fit} transition-transform duration-700 ease-out group-hover/carousel:scale-105`} />
                 {shade && <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>}
+                {/* Hover panel: slides up from the bottom */}
+                <div
+                    className="absolute inset-x-0 bottom-0 translate-y-full group-hover/carousel:translate-y-0 transition-transform duration-500 ease-out pointer-events-none"
+                    style={{ background: 'linear-gradient(to top, rgba(92, 37, 44, 0.96), rgba(114, 47, 55, 0.88) 55%, rgba(114, 47, 55, 0))', padding: '36px 16px 26px' }}
+                >
+                    <span className="flex items-center gap-2 text-white text-sm font-medium">
+                        <Maximize2 size={15} />
+                        {images.length > 1 ? `View ${images.length} screenshots` : 'View full image'}
+                    </span>
+                </div>
                 {images.length > 1 && (
                     <>
                         <button onClick={prev} className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center opacity-100 md:opacity-0 md:group-hover/carousel:opacity-100 transition-opacity duration-300 hover:bg-black/70"><ChevronLeft size={16} /></button>
@@ -181,6 +190,8 @@ const ProjectLinks = ({ project }) => (
 
 const Projects = () => {
     const [filter, setFilter] = useState('All Projects');
+    const [storyOpen, setStoryOpen] = useState(false);
+    const closeStory = useCallback(() => setStoryOpen(false), []);
 
     const matches = (project) => filter === 'All Projects' || project.categories.includes(filter);
     const filteredProjects = projects.filter(matches);
@@ -235,7 +246,7 @@ const Projects = () => {
                             })}
                         </div>
                         <div>
-                            <h2 className="font-display" style={{ fontSize: 'clamp(2rem, 3vw, 2.6rem)', fontWeight: 700, color: 'var(--burgundy)', lineHeight: 1.05 }}>
+                            <h2 className="font-display" style={{ fontSize: 'clamp(2rem, 3vw, 2.6rem)', fontWeight: 700, color: 'var(--accent)', lineHeight: 1.05 }}>
                                 {featured.title}
                             </h2>
                             <p className="font-medium mt-1" style={{ color: 'var(--ink)' }}>{featured.subtitle}</p>
@@ -243,14 +254,22 @@ const Projects = () => {
                         </div>
                         <p style={{ color: 'var(--ink-muted)', lineHeight: 1.75, maxWidth: '42rem' }}>{featured.description}</p>
                         <div className="flex flex-wrap gap-2">
-                            {featured.tags.map((tag) => <span key={tag} className="tag">{tag}</span>)}
+                            {featured.tags.map((tag) => <TechTag key={tag} name={tag} />)}
                         </div>
                         <div className="pt-1">
-                            <ProjectLinks project={featured} />
+                            <div className="flex gap-3 flex-wrap">
+                                <button type="button" onClick={() => setStoryOpen(true)} className="btn btn-outline btn-sm">
+                                    <BookOpen size={16} />
+                                    Read the story
+                                </button>
+                                <ProjectLinks project={featured} />
+                            </div>
                         </div>
                     </div>
                 </article>
             )}
+
+            {storyOpen && <CaseStudy project={featured} onClose={closeStory} />}
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                 {filteredProjects.map((project, index) => (
@@ -266,7 +285,7 @@ const Projects = () => {
                                 </div>
                                 <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-muted)' }}>{project.description}</p>
                                 <div className="flex flex-wrap gap-2">
-                                    {project.tags.map((tag) => <span key={tag} className="tag text-xs">{tag}</span>)}
+                                    {project.tags.map((tag) => <TechTag key={tag} name={tag} small />)}
                                 </div>
                                 <div className="mt-auto pt-2">
                                     <ProjectLinks project={project} />
