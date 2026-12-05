@@ -1,6 +1,7 @@
 import { Laptop, Server, Smartphone, Gamepad2, Database, Palette } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import Reveal from '../components/Reveal';
+import TechTag from '../components/TechTag';
 
 const skillCategories = [
     { icon: Laptop,     title: 'Frontend Development', skills: ['React', 'JavaScript', 'Tailwind CSS', 'HTML', 'CSS'] },
@@ -43,7 +44,7 @@ const Skills = () => {
                                 <h3 className="card-title mb-4">{category.title}</h3>
                                 <div className="flex flex-wrap gap-2">
                                     {category.skills.map((skill) => (
-                                        <span key={skill} className="tag">{skill}</span>
+                                        <TechTag key={skill} name={skill} />
                                     ))}
                                 </div>
                             </div>
@@ -59,13 +60,13 @@ const Skills = () => {
                         <div>
                             <h4 className="text-sm font-medium mb-3 text-center md:text-left" style={{ color: 'var(--gold-text)' }}>Programming languages</h4>
                             <div className="flex flex-wrap gap-2 justify-center md:justify-start">
-                                {languages.map((item) => <span key={item} className="tag">{item}</span>)}
+                                {languages.map((item) => <TechTag key={item} name={item} />)}
                             </div>
                         </div>
                         <div>
                             <h4 className="text-sm font-medium mb-3 text-center md:text-left" style={{ color: 'var(--gold-text)' }}>Tools and IDEs</h4>
                             <div className="flex flex-wrap gap-2 justify-center md:justify-start">
-                                {tools.map((item) => <span key={item} className="tag">{item}</span>)}
+                                {tools.map((item) => <TechTag key={item} name={item} />)}
                             </div>
                         </div>
                     </div>
@@ -82,7 +83,7 @@ const Skills = () => {
                                 className="rounded-xl p-5"
                                 style={{ background: 'var(--burgundy-soft)', borderLeft: '3px solid var(--champagne)' }}
                             >
-                                <h4 className="font-display" style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--burgundy)', lineHeight: 1.2 }}>
+                                <h4 className="font-display" style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--accent)', lineHeight: 1.2 }}>
                                     {soft.label}
                                 </h4>
                                 <p className="text-sm mt-1" style={{ color: 'var(--ink-muted)' }}>{soft.desc}</p>
