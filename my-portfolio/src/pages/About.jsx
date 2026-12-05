@@ -2,12 +2,47 @@ import { Code, Rocket, Award, Users, Download } from 'lucide-react';
 import profilePhoto from '../assets/profile.webp';
 import PageHeader from '../components/PageHeader';
 import Reveal from '../components/Reveal';
+import Recognition from '../components/Recognition';
 
 const highlights = [
     { icon: Code,   label: '3+ years',       sublabel: 'Coding and development experience' },
     { icon: Rocket, label: '6 projects',     sublabel: 'Web, mobile, and design work' },
     { icon: Users,  label: 'Project lead',   sublabel: 'Five-member capstone team' },
     { icon: Award,  label: 'Best Presenter', sublabel: 'ICEEL 2026' },
+];
+
+const milestones = [
+    {
+        date: '2021 – 2023',
+        title: 'Senior High School, STEM',
+        place: 'Asian College of Technology',
+        detail: 'Received the Best Research award and served as Vice President of the Science Club.',
+    },
+    {
+        date: '2023',
+        title: 'Started BS Information Technology',
+        place: 'Cebu Institute of Technology – University',
+        detail: "Built web, mobile, and design projects, and stayed a consistent Dean's Lister.",
+    },
+    {
+        date: 'April 2026',
+        title: 'AkAI approved as our capstone',
+        place: 'Capstone project, CIT-U',
+        detail: 'Became project lead of a five-member team building an offline Filipino Sign Language assistant.',
+    },
+    {
+        date: 'November 2026',
+        title: 'Presented at ICEEL 2026',
+        place: '10th International Conference on Education and E-Learning',
+        detail: 'Our paper was accepted for the ACM proceedings, and I received the Best Presenter award.',
+    },
+    {
+        date: '2027',
+        title: 'Graduation (expected)',
+        place: 'BS Information Technology, CIT-U',
+        detail: 'Ready for my first role in tech, as a developer and a leader.',
+        upcoming: true,
+    },
 ];
 
 const About = () => {
@@ -76,7 +111,7 @@ const About = () => {
                                 <div className="icon-tile mx-auto mb-4 rounded-full">
                                     <Icon size={22} />
                                 </div>
-                                <h4 className="font-display" style={{ fontSize: '1.45rem', fontWeight: 700, color: 'var(--burgundy)', lineHeight: 1.15 }}>
+                                <h4 className="font-display" style={{ fontSize: '1.45rem', fontWeight: 700, color: 'var(--accent)', lineHeight: 1.15 }}>
                                     {item.label}
                                 </h4>
                                 <p className="text-sm mt-1" style={{ color: 'var(--ink-muted)' }}>{item.sublabel}</p>
@@ -85,6 +120,32 @@ const About = () => {
                     );
                 })}
             </div>
+
+            <Recognition />
+
+            {/* Timeline */}
+            <section className="mt-16 sm:mt-20" aria-labelledby="milestones-title">
+                <Reveal>
+                    <h3 id="milestones-title" className="section-title text-center mb-10 sm:mb-12">Milestones</h3>
+                </Reveal>
+                <ol className="timeline">
+                    {milestones.map((item, index) => (
+                        <li key={item.title} className={`timeline-item ${index % 2 ? 'is-right' : 'is-left'} ${item.upcoming ? 'is-upcoming' : ''}`}>
+                            <span className="timeline-dot" aria-hidden="true" />
+                            <Reveal>
+                                <div className="card card-hover p-5 sm:p-6">
+                                    <p className="text-sm font-medium" style={{ color: 'var(--gold-text)' }}>{item.date}</p>
+                                    <h4 className="font-display mt-1" style={{ fontSize: '1.45rem', fontWeight: 700, color: 'var(--accent)', lineHeight: 1.15 }}>
+                                        {item.title}
+                                    </h4>
+                                    <p className="text-sm mt-0.5" style={{ color: 'var(--ink)' }}>{item.place}</p>
+                                    <p className="text-sm mt-2" style={{ color: 'var(--ink-muted)', lineHeight: 1.7 }}>{item.detail}</p>
+                                </div>
+                            </Reveal>
+                        </li>
+                    ))}
+                </ol>
+            </section>
         </div>
     );
 };

@@ -1,0 +1,108 @@
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { X, Maximize2 } from 'lucide-react';
+import Reveal from './Reveal';
+import bestPresenter from '../assets/iceel-best-presenter.webp';
+import presenting from '../assets/iceel-presenting.webp';
+import team from '../assets/iceel-team.webp';
+
+const photos = {
+    award: {
+        src: bestPresenter,
+        alt: 'CIT-U College of Computer Studies post congratulating Ashley Igonia as Best Presenter at ICEEL 2026',
+        title: 'Best Presenter, ICEEL 2026',
+        caption: 'Announced by the CIT-U College of Computer Studies',
+    },
+    presenting: {
+        src: presenting,
+        alt: 'Ashley Igonia presenting the AkAI paper at ICEEL 2026 over video call',
+        title: 'Presenting AkAI',
+        caption: 'Paper EL2213, online session at ICEEL 2026',
+    },
+    team: {
+        src: team,
+        alt: 'The AkAI capstone team on video during the ICEEL 2026 session',
+        title: 'Team AkAI at ICEEL 2026',
+        caption: 'With my capstone teammates',
+    },
+};
+
+const Photo = ({ photo, onOpen, className = '' }) => (
+    <button
+        type="button"
+        onClick={() => onOpen(photo)}
+        className={`group relative block w-full overflow-hidden rounded-[18px] text-left ${className}`}
+        style={{ border: '1px solid var(--burgundy-line)', boxShadow: 'var(--card-shadow)' }}
+        aria-label={`Open image: ${photo.title}`}
+    >
+        <img src={photo.src} alt={photo.alt} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+        <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5" style={{ background: 'linear-gradient(to top, rgba(28, 12, 16, 0.85), rgba(28, 12, 16, 0.55) 55%, rgba(28, 12, 16, 0))' }}>
+            <p className="font-display text-white" style={{ fontSize: '1.3rem', fontWeight: 700, lineHeight: 1.15 }}>{photo.title}</p>
+            <p className="text-sm" style={{ color: 'rgba(255,255,255,0.8)' }}>{photo.caption}</p>
+        </div>
+        <span className="absolute top-3 right-3 flex items-center justify-center rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ width: 34, height: 34, background: 'rgba(0,0,0,0.5)', color: '#FFFFFF' }}>
+            <Maximize2 size={15} />
+        </span>
+    </button>
+);
+
+const Viewer = ({ photo, onClose }) => {
+    useEffect(() => {
+        const previous = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+        window.addEventListener('keydown', onKey);
+        return () => { document.body.style.overflow = previous; window.removeEventListener('keydown', onKey); };
+    }, [onClose]);
+
+    return createPortal(
+        <div
+            className="dialog-backdrop fixed inset-0 flex flex-col items-center justify-center p-4"
+            style={{ zIndex: 9999, background: 'rgba(10, 5, 7, 0.9)', backdropFilter: 'blur(6px)' }}
+            onClick={onClose}
+            role="dialog"
+            aria-modal="true"
+            aria-label={photo.title}
+        >
+            <button type="button" onClick={onClose} aria-label="Close" className="absolute top-4 right-4 flex items-center justify-center rounded-full" style={{ width: 42, height: 42, background: 'rgba(255,255,255,0.12)', color: '#FFFFFF' }}>
+                <X size={20} />
+            </button>
+            <img src={photo.src} alt={photo.alt} className="dialog-panel rounded-xl" style={{ maxWidth: 'min(92vw, 1200px)', maxHeight: '78vh', objectFit: 'contain' }} onClick={(e) => e.stopPropagation()} />
+            <p className="font-display text-white mt-4 text-center" style={{ fontSize: '1.4rem', fontWeight: 700 }}>{photo.title}</p>
+            <p className="text-sm text-center" style={{ color: 'rgba(255,255,255,0.75)' }}>{photo.caption}</p>
+        </div>,
+        document.body
+    );
+};
+
+// Real photos from ICEEL 2026: the award post, the presentation, and the team.
+const Recognition = () => {
+    const [open, setOpen] = useState(null);
+
+    return (
+        <section className="mt-16 sm:mt-20" aria-labelledby="recognition-title">
+            <Reveal>
+                <h3 id="recognition-title" className="section-title text-center">Recognition</h3>
+                <p className="text-center mt-3 mb-10 sm:mb-12 mx-auto" style={{ color: 'var(--ink-muted)', maxWidth: '36rem' }}>
+                    Moments from presenting AkAI at the 10th International Conference on Education and E-Learning.
+                </p>
+            </Reveal>
+            <div className="grid lg:grid-cols-2 gap-4 sm:gap-5">
+                <Reveal className="lg:h-full">
+                    <Photo photo={photos.award} onOpen={setOpen} className="aspect-square lg:aspect-auto lg:h-full" />
+                </Reveal>
+                <div className="grid gap-4 sm:gap-5">
+                    <Reveal index={1}>
+                        <Photo photo={photos.presenting} onOpen={setOpen} className="aspect-[1200/628]" />
+                    </Reveal>
+                    <Reveal index={2}>
+                        <Photo photo={photos.team} onOpen={setOpen} className="aspect-[2/1]" />
+                    </Reveal>
+                </div>
+            </div>
+            {open && <Viewer photo={open} onClose={() => setOpen(null)} />}
+        </section>
+    );
+};
+
+export default Recognition;
