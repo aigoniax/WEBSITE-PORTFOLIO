@@ -1,120 +1,140 @@
 import { Link } from 'react-router-dom';
-import { MapPin } from 'lucide-react';
-import profilePhoto from '../assets/profile.png';
+import { MapPin, Download } from 'lucide-react';
+import profilePhoto from '../assets/profile.webp';
+
+const ringOuter = {
+    // original: 460 x 550 around a 400 x 480 photo
+    top: '-7.29%', bottom: '-7.29%', left: '-7.5%', right: '-7.5%',
+    border: '2px solid rgba(201, 169, 110, 0.32)',
+};
+
+const ringInner = {
+    // original: 426 x 496 around a 400 x 480 photo
+    top: '-1.67%', bottom: '-1.67%', left: '-3.25%', right: '-3.25%',
+    border: '2px dashed rgba(114, 47, 55, 0.2)',
+};
+
+const badgeBase = {
+    background: 'white',
+    borderRadius: '999px',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    whiteSpace: 'nowrap',
+    fontWeight: 500,
+};
 
 const Home = () => {
     return (
-        <div className="h-screen flex flex-col overflow-hidden relative">
+        <section className="home relative flex-1 flex items-center overflow-hidden">
 
-            {/* Decorative background shapes */}
-            <div style={{ position: 'absolute', top: '-60px', right: '120px', width: '380px', height: '380px', borderRadius: '50%', border: '2px solid rgba(114, 47, 55, 0.22)', pointerEvents: 'none' }} />
-            <div style={{ position: 'absolute', top: '-20px', right: '160px', width: '240px', height: '240px', borderRadius: '50%', border: '2px solid rgba(201, 169, 110, 0.28)', pointerEvents: 'none' }} />
-            <div style={{ position: 'absolute', bottom: '20px', left: '120px', width: '300px', height: '300px', borderRadius: '50%', border: '2px solid rgba(114, 47, 55, 0.18)', pointerEvents: 'none' }} />
-            <div style={{ position: 'absolute', bottom: '60px', left: '160px', width: '180px', height: '180px', borderRadius: '50%', border: '2px solid rgba(201, 169, 110, 0.22)', pointerEvents: 'none' }} />
-            <div style={{ position: 'absolute', top: '100px', left: '140px', width: '100px', height: '2.5px', background: 'linear-gradient(to right, transparent, rgba(201, 169, 110, 0.6), transparent)', transform: 'rotate(-30deg)', pointerEvents: 'none' }} />
-            <div style={{ position: 'absolute', bottom: '140px', right: '140px', width: '100px', height: '2.5px', background: 'linear-gradient(to right, transparent, rgba(114, 47, 55, 0.5), transparent)', transform: 'rotate(-30deg)', pointerEvents: 'none' }} />
-            <div style={{ position: 'absolute', top: '140px', left: '260px', width: '10px', height: '10px', borderRadius: '50%', background: 'rgba(201, 169, 110, 0.55)', pointerEvents: 'none' }} />
-            <div style={{ position: 'absolute', bottom: '180px', right: '260px', width: '10px', height: '10px', borderRadius: '50%', background: 'rgba(114, 47, 55, 0.4)', pointerEvents: 'none' }} />
+            <div aria-hidden="true" className="pointer-events-none">
+                <div className="decor decor-tr">
+                    <span className="decor-shape" style={{ top: '-60px', right: '120px', width: '380px', height: '380px', borderRadius: '50%', border: '2px solid rgba(114, 47, 55, 0.2)' }} />
+                    <span className="decor-shape" style={{ top: '-20px', right: '160px', width: '240px', height: '240px', borderRadius: '50%', border: '2px solid rgba(201, 169, 110, 0.28)' }} />
+                </div>
+                <div className="decor decor-bl">
+                    <span className="decor-shape" style={{ bottom: '20px', left: '120px', width: '300px', height: '300px', borderRadius: '50%', border: '2px solid rgba(114, 47, 55, 0.16)' }} />
+                    <span className="decor-shape" style={{ bottom: '60px', left: '160px', width: '180px', height: '180px', borderRadius: '50%', border: '2px solid rgba(201, 169, 110, 0.22)' }} />
+                </div>
+                <div className="decor decor-tl">
+                    <span className="decor-shape" style={{ top: '100px', left: '140px', width: '100px', height: '2.5px', background: 'linear-gradient(to right, transparent, rgba(201, 169, 110, 0.6), transparent)', transform: 'rotate(-30deg)' }} />
+                    <span className="decor-shape" style={{ top: '140px', left: '260px', width: '10px', height: '10px', borderRadius: '50%', background: 'rgba(201, 169, 110, 0.55)' }} />
+                </div>
+                <div className="decor decor-br">
+                    <span className="decor-shape" style={{ bottom: '140px', right: '140px', width: '100px', height: '2.5px', background: 'linear-gradient(to right, transparent, rgba(114, 47, 55, 0.5), transparent)', transform: 'rotate(-30deg)' }} />
+                    <span className="decor-shape" style={{ bottom: '180px', right: '260px', width: '10px', height: '10px', borderRadius: '50%', background: 'rgba(114, 47, 55, 0.4)' }} />
+                </div>
+            </div>
 
-            {/* Main content */}
-            <div className="flex-grow flex items-center justify-center px-12">
-                <div className="max-w-6xl w-full grid md:grid-cols-2 gap-16 items-center">
+            <div className="relative w-full max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-16 lg:py-10">
+                <div className="grid lg:grid-cols-2 gap-14 sm:gap-16 lg:gap-12 items-center">
 
-                    <div className="space-y-7">
-                        <div>
-                            <p style={{ fontSize: '1.25rem', fontWeight: '600', color: 'rgba(28,20,20,0.65)', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '12px' }}>
-                                Hi, I'm
-                            </p>
-                            <h1 style={{ fontSize: 'clamp(3.2rem, 5.5vw, 5rem)', fontWeight: '800', color: '#722F37', lineHeight: 1.1, marginBottom: '14px', whiteSpace: 'nowrap' }}>
-                                Ashley Igonia
-                            </h1>
-                            <p style={{ fontSize: 'clamp(1.4rem, 2.5vw, 1.9rem)', fontWeight: '600', color: '#C9A96E', lineHeight: 1.3 }}>
-                                IT Student & Creative Enthusiast
-                            </p>
+                    {/* Photo */}
+                    <div className="order-1 lg:order-2 flex justify-center">
+                        <div className="photo-box relative" style={{ aspectRatio: '400 / 480' }}>
+                            <div className="absolute rounded-full ring-in" style={{ ...ringOuter, animationDelay: '0.35s' }} />
+                            <div className="absolute rounded-full ring-in" style={{ ...ringInner, animationDelay: '0.2s' }} />
+
+                            <img
+                                src={profilePhoto}
+                                alt="Ashley Igonia"
+                                className="photo-in absolute inset-0 w-full h-full rounded-full"
+                                style={{
+                                    objectFit: 'cover',
+                                    objectPosition: 'top',
+                                    border: '2.5px solid rgba(114, 47, 55, 0.18)',
+                                    boxShadow: '0 16px 56px rgba(114, 47, 55, 0.12)',
+                                }}
+                            />
+
+                            <div className="badge badge-work absolute z-10 badge-in" style={{ animationDelay: '0.9s' }}>
+                                <div className="float" style={{
+                                    ...badgeBase,
+                                    border: '1px solid rgba(114, 47, 55, 0.2)',
+                                    boxShadow: '0 4px 20px rgba(114, 47, 55, 0.14)',
+                                    color: '#722F37',
+                                }}>
+                                    <span className="status-dot" />
+                                    Available for work
+                                </div>
+                            </div>
+
+                            <div className="badge badge-location absolute z-10 badge-in" style={{ animationDelay: '1.05s' }}>
+                                <div className="float" style={{
+                                    ...badgeBase,
+                                    animationDelay: '-2.5s',
+                                    border: '1px solid rgba(201, 169, 110, 0.4)',
+                                    boxShadow: '0 4px 20px rgba(201, 169, 110, 0.22)',
+                                    color: '#8A6420',
+                                }}>
+                                    <MapPin size={14} />
+                                    Based in Cebu
+                                </div>
+                            </div>
                         </div>
+                    </div>
 
-                        <div style={{ width: '70px', height: '3px', background: 'linear-gradient(to right, #722F37, #C9A96E)', borderRadius: '999px' }} />
-
-                        <p style={{ fontSize: 'clamp(1rem, 1.4vw, 1.2rem)', color: 'rgba(28,20,20,0.68)', lineHeight: '1.85', maxWidth: '520px' }}>
-                            I craft beautiful digital experiences through code and design. I love learning,
-                            taking on new challenges, and growing through every project I work on — always
-                            open to exploring opportunities across any field.
+                    {/* Text */}
+                    <div className="order-2 lg:order-1 text-center lg:text-left">
+                        <p className="enter font-display italic" style={{ '--i': 0, fontSize: 'clamp(1.35rem, 2vw, 1.7rem)', color: 'var(--gold-text)', marginBottom: '0.25rem' }}>
+                            Hi, I'm
+                        </p>
+                        <h1 className="enter font-display" style={{
+                            '--i': 1,
+                            fontWeight: 700,
+                            fontSize: 'clamp(3.1rem, 5.2vw + 0.6rem, 5.25rem)',
+                            lineHeight: 1.0,
+                            color: '#722F37',
+                            textWrap: 'balance',
+                        }}>
+                            Ashley Igonia
+                        </h1>
+                        <p className="enter" style={{ '--i': 2, fontSize: 'clamp(1.15rem, 1.7vw, 1.45rem)', fontWeight: 500, color: 'var(--gold-text)', marginTop: '0.9rem', letterSpacing: '0.01em' }}>
+                            IT Student & Project Lead
                         </p>
 
-                        <div className="flex flex-col sm:flex-row gap-4 pt-2">
-                            <Link to="/projects"
-                                className="px-8 py-4 text-white rounded-xl font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300 text-center"
-                                style={{ background: 'linear-gradient(135deg, #722F37, #9B3A44)', fontSize: '1rem' }}>
-                                View My Work
-                            </Link>
-                            <Link to="/contact"
-                                className="px-8 py-4 glass-dark text-ocean-primary rounded-xl font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300 text-center"
-                                style={{ border: '1px solid rgba(114, 47, 55, 0.2)', fontSize: '1rem' }}>
-                                Get In Touch
-                            </Link>
-                            {/* CV Button */}
-                            <a
-                                href="/Igonia-Ashley-Resume.pdf"
-                                download
-                                className="px-8 py-4 rounded-xl font-semibold text-center hover:shadow-lg hover:scale-105 transition-all duration-300"
-                                style={{ fontSize: '1rem', border: '1px solid rgba(114, 47, 55, 0.3)', color: '#722F37' }}
-                            >
+                        <div className="enter page-rule mx-auto lg:mx-0 my-7" style={{ '--i': 3 }} />
+
+                        <p className="enter mx-auto lg:mx-0" style={{ '--i': 4, fontSize: 'clamp(1rem, 1.25vw, 1.15rem)', color: 'var(--ink-muted)', lineHeight: 1.8, maxWidth: '32rem' }}>
+                            I lead teams that turn ideas into working software. Most recently, I led our
+                            capstone team in building AkAI, an offline Filipino Sign Language assistant we
+                            presented at ICEEL 2026.
+                        </p>
+
+                        <div className="enter flex flex-col sm:flex-row sm:flex-wrap gap-3 mt-9 justify-center lg:justify-start" style={{ '--i': 5 }}>
+                            <Link to="/projects" className="btn btn-primary">View my work</Link>
+                            <Link to="/contact" className="btn btn-secondary">Get in touch</Link>
+                            <a href="/Igonia-Ashley-Resume.pdf" download className="btn btn-outline">
+                                <Download size={17} />
                                 Download CV
                             </a>
                         </div>
                     </div>
 
-                    <div className="relative flex items-center justify-center" style={{ height: '520px' }}>
-
-                        {/* Decorative rings */}
-                        <div style={{ position: 'absolute', width: '460px', height: '550px', borderRadius: '230px', border: '2px solid rgba(201, 169, 110, 0.28)' }} />
-                        <div style={{ position: 'absolute', width: '426px', height: '496px', borderRadius: '213px', border: '2px dashed rgba(114, 47, 55, 0.18)' }} />
-
-                        {/* Profile photo */}
-                        <img
-                            src={profilePhoto}
-                            alt="Ashley Igonia"
-                            style={{
-                                width: '400px',
-                                height: '480px',
-                                borderRadius: '200px',
-                                objectFit: 'cover',
-                                objectPosition: 'top',
-                                border: '2.5px solid rgba(114, 47, 55, 0.18)',
-                                boxShadow: '0 16px 56px rgba(114, 47, 55, 0.12)',
-                            }}
-                        />
-
-                        {/* Available for Work */}
-                        <div style={{
-                            position: 'absolute', top: '30px', right: '-10px',
-                            background: 'white', border: '1px solid rgba(114, 47, 55, 0.2)',
-                            borderRadius: '999px', padding: '10px 20px',
-                            display: 'flex', alignItems: 'center', gap: '7px',
-                            boxShadow: '0 4px 20px rgba(114, 47, 55, 0.14)',
-                            fontSize: '14px', fontWeight: '600', color: '#722F37', whiteSpace: 'nowrap',
-                        }}>
-                            <span style={{ fontSize: '11px' }}>🟢</span>
-                            Available for Work
-                        </div>
-
-                        {/* Based in Cebu */}
-                        <div style={{
-                            position: 'absolute', bottom: '40px', left: '-10px',
-                            background: 'white', border: '1px solid rgba(201, 169, 110, 0.35)',
-                            borderRadius: '999px', padding: '10px 20px',
-                            display: 'flex', alignItems: 'center', gap: '7px',
-                            boxShadow: '0 4px 20px rgba(201, 169, 110, 0.2)',
-                            fontSize: '14px', fontWeight: '600', color: '#B8860B', whiteSpace: 'nowrap',
-                        }}>
-                            <MapPin size={14} />
-                            Based in Cebu
-                        </div>
-
-                    </div>
                 </div>
             </div>
-        </div>
+        </section>
     );
 };
 
