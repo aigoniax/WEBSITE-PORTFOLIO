@@ -2,7 +2,7 @@ import { useState, useCallback } from 'react';
 import { FaGithub, FaGooglePlay } from 'react-icons/fa';
 import { FaFigma } from 'react-icons/fa6';
 import { createPortal } from 'react-dom';
-import { ExternalLink, ChevronLeft, ChevronRight, Award, BookOpen, Maximize2 } from 'lucide-react';
+import { ExternalLink, ChevronLeft, ChevronRight, Award, BookOpen, Maximize2, Lock } from 'lucide-react';
 
 import ochLanding from '../assets/och-landing.webp';
 import ochSignin from '../assets/och-signin.webp';
@@ -139,7 +139,8 @@ const projects = [
         images: [rlLogin, rlHome, rlBook],
         categories: ['Mobile Apps'],
         tags: ['Kotlin', 'Android'],
-        github: 'https://github.com/aigoniax/ReadLog',
+        github: null,
+        privateRepo: true,
         demo: null,
     },
     {
@@ -177,11 +178,21 @@ const ProjectLinks = ({ project }) => (
                 Code
             </a>
         )}
+        {!project.github && project.privateRepo && (
+            <span
+                className="btn btn-sm"
+                style={{ color: 'var(--ink-muted)', border: '1px dashed var(--outline-border)', cursor: 'default' }}
+                title="This project's code is in a private repository"
+            >
+                <Lock size={15} />
+                Private repository
+            </span>
+        )}
         {project.demo && (
             <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
-                    {project.demoIcon === 'figma' ? <FaFigma size={16} />
-                        : project.demoIcon === 'play' ? <FaGooglePlay size={15} />
-                        : <ExternalLink size={16} />}
+                {project.demoIcon === 'figma' ? <FaFigma size={16} />
+                    : project.demoIcon === 'play' ? <FaGooglePlay size={15} />
+                    : <ExternalLink size={16} />}
                 {project.demoLabel}
             </a>
         )}
