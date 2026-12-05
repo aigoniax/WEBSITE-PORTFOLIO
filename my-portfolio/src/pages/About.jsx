@@ -28,7 +28,7 @@ const About = () => {
                         Ashley Igonia
                     </h2>
                     <p className="mt-2 font-medium" style={{ color: 'var(--gold-text)', fontSize: '1.05rem' }}>
-                        IT Student & Project Lead
+                        IT Student, Developer & Team Lead
                     </p>
                     <p className="mt-1 text-sm" style={{ color: 'var(--ink-muted)' }}>
                         Cebu Institute of Technology – University
@@ -44,22 +44,23 @@ const About = () => {
                     <h3 className="section-title mb-4">My Journey</h3>
                     <div className="space-y-4" style={{ color: 'var(--ink-muted)', lineHeight: 1.8, maxWidth: '40rem' }}>
                         <p>
-                            I'm a fourth-year BSIT student at Cebu Institute of Technology – University and a
-                            consistent Dean's Lister. Over the past three years I've built mobile apps, web
-                            platforms, and full-stack systems, but leading teams is where I've found my
-                            strongest work.
+                            I'm a fourth-year BS Information Technology student at Cebu Institute of Technology – University
+                            and a consistent Dean's Lister. I've worked across the stack: I built AgriBridge on my own,
+                            including a React web app, a Kotlin Android app, and a Spring Boot backend, and led full-stack
+                            development of OpenCodeHub with Django and Supabase. I also design interfaces in Figma, from
+                            wireframes to clickable prototypes.
                         </p>
                         <p>
-                            As project lead of our capstone, AkAI, I led a five-member team in building an
-                            offline Filipino Sign Language conversation assistant for Deaf learners. We
-                            presented our paper at the 10th International Conference on Education and
-                            E-Learning (ICEEL 2026), where it was accepted for the ACM proceedings and I
-                            received the Best Presenter award.
+                            Leading teams is where I do my best work. As project lead of our capstone, AkAI, I
+                            guided a five-member team in building an offline Filipino Sign Language
+                            conversation assistant for Deaf learners and wrote its core technical and
+                            management documentation. We presented our paper at ICEEL 2026, where it was
+                            accepted for the ACM proceedings and I received the Best Presenter award.
                         </p>
                         <p>
-                            I enjoy turning a group's ideas into a clear plan, keeping the work organized and
-                            documented, and seeing it through to a finished product. I'm looking for
-                            opportunities to keep growing as both a developer and a leader.
+                            I'm comfortable writing the code, designing the screens, or keeping the whole team
+                            on track, whichever the project needs. I'm looking for a role where I can keep
+                            growing as both a developer and a leader.
                         </p>
                     </div>
                 </div>

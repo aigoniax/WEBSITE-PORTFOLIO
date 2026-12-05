@@ -111,15 +111,16 @@ const Home = () => {
                             Ashley Igonia
                         </h1>
                         <p className="enter" style={{ '--i': 2, fontSize: 'clamp(1.15rem, 1.7vw, 1.45rem)', fontWeight: 500, color: 'var(--gold-text)', marginTop: '0.9rem', letterSpacing: '0.01em' }}>
-                            IT Student & Project Lead
+                            IT Student, Developer & Team Lead
                         </p>
 
                         <div className="enter page-rule mx-auto lg:mx-0 my-7" style={{ '--i': 3 }} />
 
                         <p className="enter mx-auto lg:mx-0" style={{ '--i': 4, fontSize: 'clamp(1rem, 1.25vw, 1.15rem)', color: 'var(--ink-muted)', lineHeight: 1.8, maxWidth: '32rem' }}>
-                            I lead teams that turn ideas into working software. Most recently, I led our
-                            capstone team in building AkAI, an offline Filipino Sign Language assistant we
-                            presented at ICEEL 2026.
+                            I'm a fourth-year BS Information Technology student who builds web and mobile
+                            apps end to end. I especially enjoy leading teams. Most recently, I led our
+                            capstone project, AkAI, which we presented at ICEEL 2026, where I received the
+                            Best Presenter award.
                         </p>
 
                         <div className="enter flex flex-col sm:flex-row sm:flex-wrap gap-3 mt-9 justify-center lg:justify-start" style={{ '--i': 5 }}>
