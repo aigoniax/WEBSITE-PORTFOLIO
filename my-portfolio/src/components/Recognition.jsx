@@ -5,6 +5,8 @@ import Reveal from './Reveal';
 import bestPresenter from '../assets/iceel-best-presenter.webp';
 import presenting from '../assets/iceel-presenting.webp';
 import team from '../assets/iceel-team.webp';
+import certBest from '../assets/cert-best-presentation.webp';
+import certPresentation from '../assets/cert-presentation.webp';
 
 const photos = {
     award: {
@@ -26,6 +28,44 @@ const photos = {
         caption: 'With my capstone teammates',
     },
 };
+
+const certificates = [
+    {
+        src: certBest,
+        alt: 'ICEEL 2026 Certificate of Best Presentation awarded to Ashley Igonia for paper EL2213',
+        title: 'Certificate of Best Presentation',
+        caption: 'ICEEL 2026 Conference Committee',
+        ratio: '990 / 1399',
+    },
+    {
+        src: certPresentation,
+        alt: 'ICEEL 2026 Certificate of Presentation awarded to Ashley Igonia for paper EL2213',
+        title: 'Certificate of Presentation',
+        caption: 'Paper EL2213, ICEEL 2026',
+        ratio: '1400 / 991',
+    },
+];
+
+// A certificate with its caption underneath, so no text on it is covered.
+const Certificate = ({ cert, onOpen }) => (
+    <button
+        type="button"
+        onClick={() => onOpen(cert)}
+        className="group card card-hover h-full w-full overflow-hidden text-left flex flex-col"
+        aria-label={`Open image: ${cert.title}`}
+    >
+        <div className="relative overflow-hidden" style={{ aspectRatio: cert.ratio }}>
+            <img src={cert.src} alt={cert.alt} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+            <span className="absolute top-3 right-3 flex items-center justify-center rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ width: 34, height: 34, background: 'rgba(0,0,0,0.5)', color: '#FFFFFF' }}>
+                <Maximize2 size={15} />
+            </span>
+        </div>
+        <div className="px-5 py-4" style={{ borderTop: '1px solid var(--burgundy-line)' }}>
+            <p className="font-display" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--accent)', lineHeight: 1.15 }}>{cert.title}</p>
+            <p className="text-sm" style={{ color: 'var(--ink-muted)' }}>{cert.caption}</p>
+        </div>
+    </button>
+);
 
 const Photo = ({ photo, onOpen, className = '' }) => (
     <button
@@ -100,6 +140,16 @@ const Recognition = () => {
                     </Reveal>
                 </div>
             </div>
+            {/* Certificates: portrait and landscape side by side. A 1:2 column split
+                gives both images the same height on desktop. */}
+            <div className="grid lg:grid-cols-[1fr_2fr] gap-4 sm:gap-5 mt-4 sm:mt-5 items-start">
+                {certificates.map((cert, index) => (
+                    <Reveal key={cert.title} index={index}>
+                        <Certificate cert={cert} onOpen={setOpen} />
+                    </Reveal>
+                ))}
+            </div>
+
             {open && <Viewer photo={open} onClose={() => setOpen(null)} />}
         </section>
     );
