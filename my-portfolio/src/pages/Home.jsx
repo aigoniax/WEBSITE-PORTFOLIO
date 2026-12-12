@@ -120,7 +120,7 @@ const Home = () => {
                             I'm a fourth-year BS Information Technology student who builds web and mobile
                             apps end to end. I especially enjoy leading teams. Most recently, I led our
                             capstone project, AkAI, which we presented at ICEEL 2026, where I received the
-                            Best Presenter award.
+                            Best Presentation award.
                         </p>
 
                         <div className="enter flex flex-col sm:flex-row sm:flex-wrap gap-3 mt-9 justify-center lg:justify-start" style={{ '--i': 5 }}>

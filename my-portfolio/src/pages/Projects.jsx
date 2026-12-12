@@ -100,7 +100,7 @@ const featured = {
     tags: ['Kotlin', 'Android', 'TensorFlow Lite', 'MediaPipe', 'Vosk'],
     recognition: [
         { icon: BookOpen, text: 'ICEEL 2026, accepted for the ACM proceedings' },
-        { icon: Award,    text: 'Best Presenter, ICEEL 2026' },
+        { icon: Award,    text: 'Best Presentation, ICEEL 2026' },
     ],
     github: 'https://github.com/Desiigner101/AkAI-Android',
     demo: 'https://play.google.com/store/apps/details?id=com.akai',

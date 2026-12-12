@@ -11,8 +11,8 @@ import certPresentation from '../assets/cert-presentation.webp';
 const photos = {
     award: {
         src: bestPresenter,
-        alt: 'CIT-U College of Computer Studies post congratulating Ashley Igonia as Best Presenter at ICEEL 2026',
-        title: 'Best Presenter, ICEEL 2026',
+        alt: 'CIT-U College of Computer Studies post congratulating Ashley Igonia on the Best Presentation award at ICEEL 2026',
+        title: 'Best Presentation, ICEEL 2026',
         caption: 'Announced by the CIT-U College of Computer Studies',
     },
     presenting: {

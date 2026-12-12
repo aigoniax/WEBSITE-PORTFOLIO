@@ -94,7 +94,7 @@ const CaseStudy = ({ project, onClose }) => {
                     <Section title="Outcome">
                         <ul className="space-y-2.5 mt-1">
                             <li className="flex items-start gap-3"><BookOpen size={18} className="mt-1 flex-shrink-0" style={{ color: 'var(--gold-text)' }} />Paper accepted for the ACM proceedings of ICEEL 2026</li>
-                            <li className="flex items-start gap-3"><Award size={18} className="mt-1 flex-shrink-0" style={{ color: 'var(--gold-text)' }} />Best Presenter award at ICEEL 2026</li>
+                            <li className="flex items-start gap-3"><Award size={18} className="mt-1 flex-shrink-0" style={{ color: 'var(--gold-text)' }} />Best Presentation award at ICEEL 2026</li>
                             <li className="flex items-start gap-3"><Users size={18} className="mt-1 flex-shrink-0" style={{ color: 'var(--gold-text)' }} />Published on Google Play for anyone to download</li>
                         </ul>
                     </Section>

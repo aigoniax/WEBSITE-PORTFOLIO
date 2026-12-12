@@ -8,7 +8,7 @@ const highlights = [
     { icon: Code,   label: '3+ years',       sublabel: 'Coding and development experience' },
     { icon: Rocket, label: '6 projects',     sublabel: 'Web, mobile, and design work' },
     { icon: Users,  label: 'Project lead',   sublabel: 'Five-member capstone team' },
-    { icon: Award,  label: 'Best Presenter', sublabel: 'ICEEL 2026' },
+    { icon: Award,  label: 'Best Presentation', sublabel: 'ICEEL 2026' },
 ];
 
 const milestones = [
@@ -34,7 +34,7 @@ const milestones = [
         date: 'November 2026',
         title: 'Presented at ICEEL 2026',
         place: '10th International Conference on Education and E-Learning',
-        detail: 'Our paper was accepted for the ACM proceedings, and I received the Best Presenter award.',
+        detail: 'Our paper was accepted for the ACM proceedings, and I received the Best Presentation award.',
     },
     {
         date: '2027',
@@ -90,7 +90,7 @@ const About = () => {
                             guided a five-member team in building an offline Filipino Sign Language
                             conversation assistant for Deaf learners and wrote its core technical and
                             management documentation. We presented our paper at ICEEL 2026, where it was
-                            accepted for the ACM proceedings and I received the Best Presenter award.
+                            accepted for the ACM proceedings and I received the Best Presentation award.
                         </p>
                         <p>
                             I'm comfortable writing the code, designing the screens, or keeping the whole team
